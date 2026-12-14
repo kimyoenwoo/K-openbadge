@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
+<meta name="description" content="블록체인 기반 디지털 자격증명 플랫폼 K-OpenBadge. 배지 발급, 검증과 공유, 이용가이드를 살펴보세요.">
+<title>K-OpenBadge</title>
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components/button.css">
+<link rel="stylesheet" href="assets/css/components/popup.css">
+<link rel="stylesheet" href="assets/css/components/toast.css">
+<link rel="stylesheet" href="assets/css/components/rise.css">
+<link rel="stylesheet" href="assets/css/vendor/swiper-bundle.min.css">
+<link rel="stylesheet" href="assets/css/vendor/jquery.fullpage.min.css">
+<link rel="stylesheet" href="assets/css/components/section-nav.css">
+<link rel="stylesheet" href="assets/css/components/marquee.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script src="assets/js/common.js" defer></script><script src="assets/js/layout.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<!-- component:header -->
+<header class="site-header">
+  <div class="bar wrap">
+    <a class="logo" href="index.html" aria-label="K-OpenBadge 홈"><img class="logo-light" src="assets/images/brand_w.svg" alt="K-OpenBadge" width="160" height="25"><img class="logo-dark" src="assets/images/brand.webp" alt="" width="160" height="27" aria-hidden="true"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="메뉴 열기"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
+    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="about/index.html">서비스소개</a><a href="guide/index.html">이용가이드</a><a href="notices/index.html">공지사항</a><a href="faq/index.html">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn-accent" href="contact/index.html">문의하기</a>
+      <a class="header-login" href="login/index.html">로그인</a>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /component:header -->
+<main id="main">
+<section class="section hero" id="sec-main" aria-label="소개" data-anchor="home" data-section="Main" data-theme="dark">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/images/poster/main_vedio.webp">
+    <source src="assets/video/main_vedio_m.mp4" type="video/mp4" media="(max-width: 767px)">
+    <source src="assets/video/main_vedio.mp4" type="video/mp4">
+  </video>
+  <div class="hero-copy hero-slider" data-interval="6000" role="region" aria-label="주요 소개">
+    <div class="swiper">
+    <div class="swiper-wrapper">
+      <article class="swiper-slide slide">
+        <h1 class="slide-title">배움의 성과를 기록하고,<br><em>블록체인으로 신뢰를 더하다.</em></h1>
+        <p class="lead">블록체인 기반의 디지털배지 발급&middot;검증 기술로 학습 성과를 투명하게 관리하고,<br class="lead-br"> 배지의 신뢰성을 확보합니다.</p>
+        <a class="button hero-cta" href="about/index.html">서비스 알아보기<span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="swiper-slide slide">
+        <h2 class="slide-title">나의 성취를 더욱 안전하게,<br><em>DID로 증명하다.</em></h2>
+        <p class="lead">DID 기반 자기주권형 신원 인증 기술로 사용자 신원을 확인하고,<br class="lead-br"> 디지털배지 인증의 신뢰성을 강화합니다.</p>
+        <a class="button hero-cta" href="about/index.html">서비스소개 보기<span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="swiper-slide slide">
+        <h2 class="slide-title">배움의 기록을 넘어,<br><em>AI로 새로운 가능성을 발견하다.</em></h2>
+        <p class="lead">AI 기반 배지 추천과 러닝 프로파일을 통해 개인의 학습 경험을 연결하고,<br class="lead-br"> 역량 정보를 다양하게 활용합니다.</p>
+        <a class="button hero-cta" href="guide/index.html">이용가이드 보기<span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="swiper-slide slide">
+        <h2 class="slide-title">국제표준으로 연결하고,<br><em>배움의 가치를 세계로 확장하다.</em></h2>
+        <p class="lead">Open Badges&middot;CASE 국제표준을 기반으로<br class="lead-br"> LMS 및 외부 서비스와 연계하여 학습 성과를 더욱 폭넓게 공유합니다.</p>
+        <a class="button hero-cta" href="contact/index.html">도입 문의하기<span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    </div>
+    <div class="slider-controls">
+      <div class="slider-progress" aria-hidden="true"><span></span></div>
+      <button class="slider-prev" type="button" aria-label="이전 슬라이드"></button>
+      <p class="slider-count" aria-live="polite"><span class="slider-current">01</span><span class="slider-sep">/</span><span class="slider-total">04</span></p>
+      <button class="slider-next" type="button" aria-label="다음 슬라이드"></button>
+    </div>
+  </div>
+  <a class="scroll-down" href="#sec-about" aria-label="아래로 스크롤"><span class="mouse" aria-hidden="true"><span></span></span><span class="scroll-text">SCROLL DOWN</span></a>
+</section>
+  <div class="section fp-page fp-auto-height-responsive" id="sec-about" data-anchor="about" data-section="About" data-theme="dark">
+  <div class="brand-marquee" aria-hidden="true"><div class="brand-marquee-track"><span>K-OPENBADGE&nbsp;&nbsp;K-OPENBADGE&nbsp;&nbsp;K-OPENBADGE&nbsp;&nbsp;</span><span>K-OPENBADGE&nbsp;&nbsp;K-OPENBADGE&nbsp;&nbsp;K-OPENBADGE&nbsp;&nbsp;</span></div></div>
+  <section class="wrap brand-intro" aria-labelledby="brand-title">
+    <h2 class="brand-fill" id="brand-title" data-text="K-OPENBADGE">K-OPENBADGE</h2>
+    <div class="brand-side">
+      <p class="brand-desc">세계 최초 디지털배지 국제표준 Open Badges 전 버전 인증을 받은<br class="lead-br"> <strong>“대한민국 대표 디지털배지 서비스 플랫폼”</strong> 입니다.</p>
+      <a class="brand-link" href="about/index.html">서비스소개 바로가기<span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="wrap bento" aria-label="K-OpenBadge 서비스 특징">
+    <article class="bento-card bento-tall is-dark">
+      <div class="bento-text">
+        <h3>국제표준 기반<br> 디지털배지 연계·공유</h3>
+        <p>1EdTech Open Badges 국제표준을 기반으로<br> LMS 및 외부 서비스와 연계하고, 다양한 플랫폼에서 배지를 공유합니다.</p>
+      </div>
+      <div class="bento-visual visual-phone" aria-hidden="true">
+        <img src="assets/images/about_img01_m.png" alt="" width="760" height="907" loading="lazy" decoding="async">
+      </div>
+    </article>
+    <article class="bento-card bento-wide">
+      <div class="bento-visual visual-monitor" aria-hidden="true">
+        <img src="assets/images/about_img02_m.png" alt="" width="1400" height="811" loading="lazy" decoding="async">
+      </div>
+      <div class="bento-text">
+        <h3>블록체인 기반<br> 디지털배지 발급·검증</h3>
+        <p>학습 이력과 역량을 디지털배지로 발급하고,<br> 블록체인 기술로 위·변조를 방지하여 신뢰성을 확보합니다.</p>
+      </div>
+    </article>
+    <article class="bento-card">
+      <div class="bento-text row">
+        <h3>DID 기반<br> 사용자 신원 인증</h3>
+        <p>자기주권형 신원 인증으로 개인정보 통제권을 강화하고,<br> 디지털 신분증을 활용한 출결 관리도 지원합니다.</p>
+      </div>
+      <div class="bento-visual visual-finger" aria-hidden="true">
+        <div class="scan-box">
+          <span class="scan-corner tl"></span><span class="scan-corner tr"></span><span class="scan-corner bl"></span><span class="scan-corner br"></span>
+          <span class="scan-flare f1"></span><span class="scan-flare f2"></span>
+          <svg class="finger" viewBox="0 0 100 120">
+            <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" transform="translate(50 62) scale(.8 1) translate(-50 -62)">
+              <circle cx="50" cy="62" r="4"  pathLength="100" stroke-dasharray="62 38" transform="rotate(200 50 62)"/>
+              <circle cx="50" cy="62" r="10" pathLength="100" stroke-dasharray="70 30" transform="rotate(150 50 62)"/>
+              <circle cx="50" cy="62" r="16" pathLength="100" stroke-dasharray="40 6 30 24" transform="rotate(170 50 62)"/>
+              <circle cx="50" cy="62" r="22" pathLength="100" stroke-dasharray="52 5 22 21" transform="rotate(160 50 62)"/>
+              <circle cx="50" cy="62" r="28" pathLength="100" stroke-dasharray="30 4 42 24" transform="rotate(165 50 62)"/>
+              <circle cx="50" cy="62" r="34" pathLength="100" stroke-dasharray="58 4 16 22" transform="rotate(160 50 62)"/>
+              <circle cx="50" cy="62" r="40" pathLength="100" stroke-dasharray="26 3 40 31" transform="rotate(175 50 62)"/>
+              <circle cx="50" cy="62" r="46" pathLength="100" stroke-dasharray="44 56" transform="rotate(195 50 62)"/>
+              <circle cx="50" cy="62" r="52" pathLength="100" stroke-dasharray="30 70" transform="rotate(215 50 62)"/>
+            </g>
+          </svg>
+          <span class="scan-line"></span>
+        </div>
+      </div>
+    </article>
+    <article class="bento-card is-dark">
+      <div class="bento-text row">
+        <h3>역량맵 기반<br> 개인맞춤형 교육 추천</h3>
+        <p>1EdTech CASE 기반 역량맵과 디지털배지 데이터를 활용해<br> 개인의 역량에 적합한 교육을 추천합니다.</p>
+      </div>
+      <div class="bento-visual visual-steps" aria-hidden="true">
+        <div class="step-box">
+          <div class="step-title"><strong>같은 단계 학습요소</strong><span>5건</span></div>
+          <div class="step-list">
+            <div class="step-head"><span>학습요소</span><span>획득</span></div>
+            <div class="step-row is-current"><span class="step-name">바이오GMP (기초)<em>현재</em></span><span class="star">★</span></div>
+            <div class="step-row"><span class="step-name">생물화학공학</span><span class="star">★</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  </div>
+  <div class="section fp-page fp-auto-height-responsive" id="sec-use" data-anchor="use" data-section="Use" data-theme="dark">
+  <section class="wrap uses" aria-labelledby="use-title">
+    <header class="uses-head">
+      <h2 id="use-title">디지털배지의 발급부터<br> 다양한 활용까지</h2>
+      <div class="uses-side">
+        <p>학습 성과를 디지털 자격으로 증명하고, 나만의 이력으로<br class="lead-br"> 관리하며 새로운 기회로 연결하세요.</p>
+        <a class="brand-link" href="guide/index.html">이용가이드 바로가기<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <div class="uses-grid">
+      <article class="use-card is-accent">
+        <div class="use-box">
+          <div class="use-visual visual-cred" aria-hidden="true">
+            <img class="float-shield" src="assets/images/use_img01_m.png" alt="" width="180" height="180" loading="lazy" decoding="async">
+            <span class="float-shadow"></span>
+          </div>
+          <div class="use-text"><h3>디지털 자격증명</h3><p>학습 성과와 역량을 신뢰할 수 있는 디지털배지로 증명합니다.</p></div>
+        </div>
+      </article>
+      <article class="use-card">
+        <div class="use-box">
+          <div class="use-visual visual-cred" aria-hidden="true">
+            <img class="float-shield float-b" src="assets/images/use_img02_m.png" alt="" width="180" height="180" loading="lazy" decoding="async">
+            <span class="float-shadow"></span>
+          </div>
+          <div class="use-text"><h3>인재 어필</h3><p>보유한 기술과 경험을 객관적인 디지털 자격으로 표현합니다.</p></div>
+        </div>
+      </article>
+      <article class="use-card">
+        <div class="use-box">
+          <div class="use-visual visual-cred" aria-hidden="true">
+            <img class="float-shield float-gear" src="assets/images/use_img03_m.png" alt="" width="180" height="180" loading="lazy" decoding="async">
+            <span class="float-shadow"></span>
+          </div>
+          <div class="use-text"><h3>이력서 기능</h3><p>디지털배지 기반으로 나만의 학습·경력 이력을 체계적으로 관리합니다.</p></div>
+        </div>
+      </article>
+      <article class="use-card">
+        <div class="use-box">
+          <div class="use-visual visual-cred" aria-hidden="true">
+            <img class="float-shield float-d" src="assets/images/use_img04_m.png" alt="" width="180" height="180" loading="lazy" decoding="async">
+            <span class="float-shadow"></span>
+          </div>
+          <div class="use-text"><h3>채용 활용</h3><p>검증 가능한 역량 정보를 통해 채용 과정에서 신뢰도를 높입니다.</p></div>
+        </div>
+      </article>
+    </div>
+    <div class="use-process">
+    <h3 class="use-process-title" id="use-process-title">디지털배지 이용 프로세스</h3>
+    <ol class="use-steps" aria-labelledby="use-process-title">
+      <li><span class="step-no">STEP 01</span><strong>배지 발급</strong></li>
+      <li><span class="step-no">STEP 02</span><strong>배지 수령</strong></li>
+      <li><span class="step-no">STEP 03</span><strong>공유·제출</strong></li>
+      <li><span class="step-no">STEP 04</span><strong>검증·활용</strong></li>
+    </ol>
+    </div>
+  </section>
+  </div>
+  <div class="section fp-page fp-auto-height-responsive" id="sec-news" data-anchor="news" data-section="NEWS&amp;FAQ" data-theme="light">
+  <section class="wrap nf" aria-labelledby="nf-title">
+    <header class="nf-head">
+      <h2 id="nf-title" class="nf-fill"><span class="nf-fill-base"><em>K-OpenBadge</em>는 더 나은 서비스 경험을 위해<br> 새로운 소식과 다양한 정보를 제공합니다.</span><span class="nf-fill-top" aria-hidden="true"><em>K-OpenBadge</em>는 더 나은 서비스 경험을 위해<br> 새로운 소식과 다양한 정보를 제공합니다.</span></h2>
+      <a class="nf-all" href="notices/index.html">전체보기<span class="arr" aria-hidden="true">→</span></a>
+    </header>
+    <div class="nf-grid">
+    <div class="nf-side">
+      <div class="nf-tabs" role="tablist" aria-label="NEWS &amp; FAQ">
+        <button type="button" class="nf-tab is-active" role="tab" id="nf-tab-news" aria-controls="nf-panel-news" aria-selected="true" data-more="notices/index.html">NEWS</button>
+        <button type="button" class="nf-tab" role="tab" id="nf-tab-faq" aria-controls="nf-panel-faq" aria-selected="false" tabindex="-1" data-more="faq/index.html">FAQ</button>
+      </div>
+    </div>
+    <div class="nf-panels">
+      <div class="nf-panel" role="tabpanel" id="nf-panel-news" aria-labelledby="nf-tab-news">
+        <details class="nf-item" name="nf-news" open>
+  <summary><span class="nf-cat">NEWS</span><span class="nf-main"><strong>K-OpenBadge.com 대규모 업그레이드 실시</strong><time datetime="2024-08-29">2024.08.29</time></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>K-OpenBadge 서비스의 업그레이드 소식입니다. 상세 내용은 공식 공지사항에서 확인할 수 있습니다.</p><a class="nf-more" href="notices/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-news">
+  <summary><span class="nf-cat">NEWS</span><span class="nf-main"><strong>1EdTech Open Badges 모든 버전 인증 획득</strong><time datetime="2024-05-10">2024.05.10</time></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>K-OpenBadge가 Open Badges 2.0, 2.1, 3.0 인증을 획득했습니다.</p><a class="nf-more" href="notices/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-news">
+  <summary><span class="nf-cat">NEWS</span><span class="nf-main"><strong>2023 에듀테크 코리아 페어 참가 소식</strong><time datetime="2023-09-21">2023.09.21</time></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>2023 에듀테크 코리아 페어에서 진행한 K-OpenBadge 이벤트 소식입니다.</p><a class="nf-more" href="notices/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-news">
+  <summary><span class="nf-cat">NEWS</span><span class="nf-main"><strong>K-OpenBadge.com 포털 오픈</strong><time datetime="2023-07-12">2023.07.12</time></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>K-OpenBadge 포털이 오픈했습니다.</p><a class="nf-more" href="notices/index.html">VIEW MORE</a></div>
+</details>
+</div>
+      <div class="nf-panel" role="tabpanel" id="nf-panel-faq" aria-labelledby="nf-tab-faq" hidden>
+        <details class="nf-item" name="nf-faq" open>
+  <summary><span class="nf-cat">FAQ</span><span class="nf-main"><strong>오픈배지는 무엇인가요?</strong></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>수료 이력, 경험, 역량 등 성취 정보를 이미지와 메타데이터에 담은 디지털 자격증명입니다.</p><a class="nf-more" href="faq/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-faq">
+  <summary><span class="nf-cat">FAQ</span><span class="nf-main"><strong>배지가 발급됐는지 어떻게 확인하나요?</strong></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>발급기관이 배지를 발급하면 이메일 알림이 옵니다. 안내에 따라 앱에 가입하거나 로그인한 뒤 지갑에서 수령하세요.</p><a class="nf-more" href="faq/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-faq">
+  <summary><span class="nf-cat">FAQ</span><span class="nf-main"><strong>받은 배지를 어디에 공유할 수 있나요?</strong></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>앱의 배지 상세 화면에서 공유 링크를 만들어 온라인 프로필이나 소셜 미디어에 게시할 수 있습니다.</p><a class="nf-more" href="faq/index.html">VIEW MORE</a></div>
+</details>
+<details class="nf-item" name="nf-faq">
+  <summary><span class="nf-cat">FAQ</span><span class="nf-main"><strong>공개된 배지의 진위는 어떻게 확인하나요?</strong></span><span class="nf-icon" aria-hidden="true"></span></summary>
+  <div class="nf-body"><p>공개 링크를 통해 배지 상세 화면을 열고 검증 기능을 사용하면 발급 정보와 검증 결과를 확인할 수 있습니다.</p><a class="nf-more" href="faq/index.html">VIEW MORE</a></div>
+</details>
+</div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div class="section fp-page fp-auto-height-responsive" id="sec-contact" data-anchor="partners" data-section="Partners" data-theme="light">
+  <section class="wrap partners" aria-labelledby="pt-title">
+    <header class="pt-head">
+      <h2 id="pt-title" class="nf-fill"><span class="nf-fill-base"><em>K-OpenBadge</em>는 교육기관부터 기업까지<br> 함께하고 있습니다.</span><span class="nf-fill-top" aria-hidden="true"><em>K-OpenBadge</em>는 교육기관부터 기업까지<br> 함께하고 있습니다.</span></h2>
+    </header>
+  </section>
+  <div class="wrap pt-marquee" aria-label="함께하는 기관">
+    <div class="pt-row"><ul class="pt-track"><li class="pt-logo"><img src="assets/images/client_logo/logo_1.svg" alt="행정안전부" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_2.svg" alt="법무부" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_3.svg" alt="교육부" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_4.svg" alt="경찰청" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_5.svg" alt="서울특별시" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_6.svg" alt="한국산업기술진흥원" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_7.svg" alt="한국교육학술정보원" height="40" decoding="async"></li></ul><ul class="pt-track" aria-hidden="true"><li class="pt-logo"><img src="assets/images/client_logo/logo_1.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_2.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_3.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_4.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_5.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_6.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_7.svg" alt="" height="40" decoding="async"></li></ul></div>
+    <div class="pt-row is-reverse"><ul class="pt-track"><li class="pt-logo"><img src="assets/images/client_logo/logo_8.svg" alt="서강대학교" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_9.svg" alt="연세대학교" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_10.svg" alt="한국항공대학교" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_11.svg" alt="명지전문대학" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_12.svg" alt="국제언어대학원대학교" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_13.svg" alt="태백시" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_14.svg" alt="한국에듀테크산업협회" height="40" decoding="async"></li></ul><ul class="pt-track" aria-hidden="true"><li class="pt-logo"><img src="assets/images/client_logo/logo_8.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_9.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_10.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_11.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_12.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_13.svg" alt="" height="40" decoding="async"></li><li class="pt-logo"><img src="assets/images/client_logo/logo_14.svg" alt="" height="40" decoding="async"></li></ul></div>
+  </div>
+  <div class="wrap pt-links">
+    <a class="pt-link" href="guide/index.html">
+      <span class="pt-link-text"><small>디지털배지 이용 방법이 궁금하신가요?</small><strong>Service Guide</strong></span>
+      <span class="pt-link-btn">더보기<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pt-link" href="contact/index.html">
+      <span class="pt-link-text"><small>우리 기관에도 디지털배지 도입이 필요하신가요?</small><strong>Contact Us</strong></span>
+      <span class="pt-link-btn">문의하기<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+  </div>
+</main>
+<nav class="section-nav" aria-label="섹션 이동" hidden>
+  <span class="section-nav-line" aria-hidden="true"><span></span></span>
+  <ol></ol>
+</nav>
+<script src="assets/js/vendor/swiper-bundle.min.js" defer></script>
+<script src="assets/js/vendor/jquery-3.7.1.min.js" defer></script>
+<script src="assets/js/vendor/jquery.fullpage.min.js" defer></script>
+<script src="assets/js/pages/home.js" defer></script>
+<!-- component:footer -->
+<footer class="footer" data-theme="light">
+  <div class="wrap footer-grid">
+    <div class="footer-info">
+      <div class="footer-logos">
+        <a class="logo" href="index.html" aria-label="K-OpenBadge 홈"><img src="assets/images/brand.webp" alt="K-OpenBadge" width="132" height="22"></a>
+        <img class="footer-company" src="assets/images/company_logo.png" alt="㈜소프트제국" width="118" height="36" loading="lazy" decoding="async">
+      </div>
+      <address class="footer-meta">
+        <p><span>㈜소프트제국</span><span><em>사업자등록번호</em>620-88-00836</span><span><em>대표자</em>최명수</span><span><em>e-mail</em><a href="mailto:K-OpenBadge@swempire.co.kr">K-OpenBadge@swempire.co.kr</a></span></p>
+        <p><span>경기도 고양시 덕양구 서정로9 소프트제국 빌딩</span><span><em>대표번호</em><a href="tel:+82319720409">031-972-0409</a></span><span><em>FAX</em>070-8230-0409</span></p>
+      </address>
+      <nav class="footer-policy" aria-label="약관 및 정책"><a href="terms/index.html">이용약관</a><a class="is-strong" href="privacy/index.html">개인정보처리방침</a></nav>
+      <p class="footer-copy">COPYRIGHTS &copy; SWEMPIRE Co.,Ltd. All rights reserved.</p>
+    </div>
+    <span class="footer-gs-wrap"><img class="footer-gs" src="assets/images/GS_logo.svg" alt="GS 인증 1등급 (Good Software)" width="104" height="69" loading="lazy" decoding="async"></span>
+  </div>
+</footer>
+<!-- /component:footer -->
+<!-- component:top-button -->
+<button class="top-btn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<!-- /component:top-button -->
+</body>
+</html>
