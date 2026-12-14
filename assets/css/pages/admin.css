@@ -1,0 +1,13 @@
+/* ════════════════════════════════════════════════════════════════════════
+   pages/admin.css — 포털 관리자 로그인 (views/admin)
+   ════════════════════════════════════════════════════════════════════════ */
+.login-card{width:min(440px,100%);margin:0 auto;padding:36px;border:1px solid var(--line);border-radius:26px;background:#fff}
+.login-card h2{font-size:26px;letter-spacing:-.06em}
+.login-card>p{margin-top:8px;color:var(--muted);line-height:1.6}
+.field{display:grid;gap:7px;margin-top:20px;font-weight:700;font-size:14px}
+.field input{font:inherit;font-weight:400;font-size:16px;padding:13px 15px;border:1px solid #c3d6dd;border-radius:14px;background:#f9fcfd;color:var(--ink)}
+.field input:focus{outline:3px solid #108aad66;border-color:#108aad}
+.login-card .button{width:100%;justify-content:center;margin-top:26px;border:0;cursor:pointer;padding:7px 20px}
+.login-error{margin-top:18px;padding:12px 14px;border-radius:12px;background:#fbe9e7;color:#8a2a1c;font-size:14px;line-height:1.5}
+.login-note{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:650px){.login-card{padding:24px}}

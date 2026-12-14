@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f7f8fa"/><stop offset=".22" stop-color="#9aa3ad"/><stop offset=".42" stop-color="#ffffff"/>
+    <stop offset=".62" stop-color="#6f7781"/><stop offset=".82" stop-color="#d7dce1"/><stop offset="1" stop-color="#8a929b"/>
+  </linearGradient>
+  <linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#a7afb8"/><stop offset=".55" stop-color="#f2f4f6"/>
+    <stop offset=".8" stop-color="#7a828c"/><stop offset="1" stop-color="#c9ced4"/>
+  </linearGradient>
+  <radialGradient id="face" cx=".35" cy=".25" r=".95">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f5f8"/><stop offset="1" stop-color="#dde2e8"/>
+  </radialGradient>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="emboss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#cfd5dc"/><stop offset="1" stop-color="#eef1f4"/>
+  </linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1c3f86"/><stop offset=".5" stop-color="#2d5fb4"/><stop offset="1" stop-color="#1a3a7c"/>
+  </linearGradient>
+  <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <rect width="3" height="3" fill="none"/><line x1="0" y1="0" x2="0" y2="3" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>
+  </pattern>
+  <linearGradient id="blueBadge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#1d4e9e"/>
+  </linearGradient>
+
+  <rect id="bag" x="0" y="0" width="236" height="164" rx="26"/>
+  <path id="handle" d="M0 52 L0 24 Q0 0 24 0 L76 0 Q100 0 100 24 L100 52 L84 52 L84 26 Q84 16 74 16 L26 16 Q16 16 16 26 L16 52 Z"/>
+  <rect id="latch" x="0" y="0" width="40" height="30" rx="7"/>
+</defs>
+  
+  <g transform="translate(54 70)">
+    <!-- 손잡이 -->
+    <g transform="translate(68 0)">
+      <use href="#handle" transform="translate(5 6)" fill="#5f6770"/>
+      <use href="#handle" transform="translate(2.5 3)" fill="url(#chrome)"/>
+      <use href="#handle" fill="url(#chromeV)"/>
+    </g>
+    <g transform="translate(0 46)">
+      <use href="#bag" transform="translate(10.00 12.00)" fill="#5f6770"/>
+    <use href="#bag" transform="translate(10.00 12.00)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(9.29 11.14)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(8.57 10.29)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(7.86 9.43)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(7.14 8.57)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(6.43 7.71)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(5.71 6.86)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(5.00 6.00)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(4.29 5.14)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(3.57 4.29)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(2.86 3.43)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(2.14 2.57)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(1.43 1.71)" fill="url(#chrome)"/>
+    <use href="#bag" transform="translate(0.71 0.86)" fill="url(#chrome)"/>
+      <use href="#bag" fill="url(#face)"/><use href="#bag" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-opacity=".95"/><use href="#bag" fill="none" stroke="#b9c1ca" stroke-width="1" stroke-opacity=".7" transform="translate(.6 .8)"/>
+      <use href="#bag" fill="url(#gloss)"/>
+      <!-- 가운데 띠 (크롬) -->
+      <rect x="0" y="62" width="236" height="10" fill="url(#chromeV)"/>
+      <rect x="0" y="72" width="236" height="2" fill="#9aa3ad" fill-opacity=".6"/>
+      <!-- 잠금장치 -->
+      <g transform="translate(98 52)">
+        <use href="#latch" transform="translate(3 4)" fill="#5f6770"/>
+        <use href="#latch" fill="url(#chromeV)"/>
+        <rect x="14" y="9" width="12" height="12" rx="3" fill="#6f7781"/>
+        <rect x="16" y="11" width="8" height="8" rx="2" fill="#dfe3e8"/>
+      </g>
+      <!-- 파란 별 배지 (메달과 같은 파랑) -->
+      <g transform="translate(196 34)">
+        <circle r="16" cx="2" cy="3" fill="#0e2a5a" fill-opacity=".35"/>
+        <circle r="16" fill="url(#blueBadge)"/>
+        <circle r="16" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M0 -8.5 L2.6 -2.8 L8.6 -2.4 L4 1.6 L5.4 7.6 L0 4.4 L-5.4 7.6 L-4 1.6 L-8.6 -2.4 L-2.6 -2.8 Z" fill="#ffffff"/>
+      </g>
+    </g>
+  </g>
+
+</svg>

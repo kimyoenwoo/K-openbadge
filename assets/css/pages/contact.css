@@ -1,0 +1,95 @@
+/* 문의하기 (views/contact/index.jsp, 동작은 assets/js/pages/contact.js)
+   흰 카드 안 2열 양식 / 문의유형은 알약 모양 선택 버튼 / 버튼은 K-OpenBadge 그라데이션 / 개인정보처리방침은 모달 */
+.ct{padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,130px)}
+.ct-form{max-width:none;margin:0}
+.ct-done{max-width:none;margin:0;padding:clamp(40px,5vw,64px) 24px;border:1px solid #e3e8ee;border-radius:28px;background:#fff}
+.ct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}
+@media(min-width:768px) and (max-width:1000px){.ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ct-wide{grid-column:1/-1}
+.ct-field{min-width:0;margin:0;padding:0;border:0}
+.ct-field>label,.ct-field>legend{display:flex;align-items:baseline;gap:4px;margin-bottom:12px;padding:0;color:#111;font-size:15px;font-weight:700;letter-spacing:-.02em}
+/* 문의내용: 큰 소제목처럼 */
+.ct-field>label.ct-big{margin:22px 0 18px;font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.035em}
+.ct-hint{color:#8a909c;font-size:13px;font-weight:500}
+.ct-req{color:var(--accent,#108aad);font-weight:700}
+.ct-field input[type=text],.ct-field input[type=tel],.ct-field input[type=email],.ct-field textarea{display:block;width:100%;height:60px;padding:0 24px;border:1px solid #dde4ec;border-radius:16px;background:#f6f8fa;color:#111;font:inherit;font-size:16.5px;letter-spacing:-.01em;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.ct-field textarea{height:auto;min-height:260px;padding:20px 24px;resize:vertical;line-height:1.65}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:#8b96a1}
+.ct-field input:hover,.ct-field textarea:hover{border-color:#c8d2dc}
+.ct-field input:focus,.ct-field textarea:focus{outline:0;border-color:var(--accent,#108aad);background:#fff;box-shadow:0 0 0 4px rgba(16,138,173,.12)}
+.ct-count{margin:12px 0 0;color:#555;font-size:14.5px;text-align:right}
+/* 문의유형: 동그라미 · 제목 · 설명이 있는 선택 카드 */
+.ct-field>legend.ct-big{margin:0 0 18px;font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.035em}
+.ct-types{margin-bottom:44px}
+.ct-type-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ct-type{position:relative;display:block;cursor:pointer}
+.ct-type input{position:absolute;opacity:0;pointer-events:none}
+.ct-type-card{display:flex;flex-direction:column;height:100%;padding:26px 24px 28px;border:1px solid #dde4ec;border-radius:20px;background:#fff;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.ct-radio{position:relative;display:block;width:24px;height:24px;border:1.5px solid #8b96a1;border-radius:50%;background:#fff;transition:border-color .2s}
+.ct-type-card strong{margin-top:20px;color:#111;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.ct-type-card small{margin-top:12px;color:#4a5560;font-size:14.5px;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.ct-type:hover .ct-type-card{border-color:#b9c6d2;box-shadow:0 12px 30px rgba(12,42,51,.06)}
+.ct-type input:checked+.ct-type-card{border-color:var(--accent,#108aad);background:#f3fafc;box-shadow:0 0 0 1px var(--accent,#108aad),0 14px 32px rgba(16,138,173,.12)}
+.ct-type input:checked+.ct-type-card .ct-radio{border-color:transparent;background:linear-gradient(135deg,#4262dc,#26bbdc)}
+.ct-type input:checked+.ct-type-card .ct-radio::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.ct-type input:focus-visible+.ct-type-card{outline:2px solid #4a7cf0;outline-offset:3px}
+.ct-field.is-invalid .ct-type-card{border-color:#f0b4b6}
+/* 동의 */
+.ct-agree{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:40px}
+.ct-agree .ct-err{flex-basis:100%;margin:0}
+.ct-check{display:inline-flex;align-items:center;gap:12px;color:#222;font-size:15px;cursor:pointer}
+.ct-check input{position:absolute;opacity:0;pointer-events:none}
+.ct-box{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1.5px solid #b7c2cd;border-radius:50%;background:#fff;transition:all .2s}
+.ct-check input:checked+.ct-box{border-color:transparent;background:var(--accent,#108aad)}
+.ct-check input:checked+.ct-box::after{content:"";width:10px;height:6px;margin-top:-3px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.ct-check input:focus-visible+.ct-box{outline:2px solid #4a7cf0;outline-offset:2px}
+.ct-policy{padding:0 0 1px;border:0;border-bottom:1px solid #111;background:none;color:#111;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ct-policy:hover{color:var(--accent,#108aad);border-color:currentColor}
+/* 오류 문구: 확인 버튼을 눌렀을 때 빠진 칸만 */
+.ct-err{display:none;margin:8px 0 0;color:#e5484d;font-size:13px}
+.ct-field.is-invalid .ct-err,.ct-agree.is-invalid .ct-err{display:block}
+.ct-field.is-invalid input,.ct-field.is-invalid textarea{border-color:#e5484d;background:#fff}
+.ct-agree.is-invalid .ct-box{border-color:#e5484d}
+/* 버튼 */
+.ct-actions{display:flex;justify-content:center;margin-top:36px}
+.ct-submit{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:200px;padding:16px 34px;border:0;border-radius:999px;background:var(--grad);background-origin:border-box;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 32px rgba(38,140,220,.3);transition:transform .25s,box-shadow .25s}
+.ct-submit svg{transition:transform .25s}
+.ct-submit:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(38,140,220,.42)}
+.ct-submit:hover svg{transform:translateX(4px)}
+.ct-submit:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+.ct-submit.is-ghost{background:#fff;color:#111;border:1px solid #dfe5eb;box-shadow:none}
+/* 접수 완료 */
+.ct-done{text-align:center}
+.ct-done-icon{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#4262dc,#26bbdc);color:#fff;box-shadow:0 14px 32px rgba(38,140,220,.3)}
+.ct-done h2{margin:20px 0 0;color:#111;font-size:clamp(22px,1.9vw,28px);font-weight:800;letter-spacing:-.03em}
+.ct-done p{margin:12px 0 28px;color:#555;font-size:15.5px}
+/* 다른 연락 방법 */
+.ct-info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;max-width:none;margin:56px 0 0;border-top:1px solid #eef0f3;padding:28px 0 0;list-style:none;color:#555;font-size:14.5px}
+.ct-info span{margin-right:10px;color:#8a909c}
+.ct-info a{color:#111;font-weight:600}
+.ct-info a:hover{color:var(--accent,#108aad)}
+/* 개인정보처리방침 팝업: 모양은 공통 components/popup.css, 여기서는 보호책임자 정보만 */
+.ct-officer{color:#333}
+.ct-officer dt{margin-bottom:6px;color:#111;font-weight:800}
+.ct-officer dd{margin:2px 0}
+.ct-officer dd span{display:inline-block;min-width:64px;color:#8a909c}
+@media(min-width:768px) and (max-width:1000px){.ct-type-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+  .ct-grid{grid-template-columns:1fr;gap:22px}
+  .ct-done{border-radius:20px}
+  .ct-type-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ct-type-card{padding:18px 16px 20px;border-radius:16px}
+  .ct-type-card strong{margin-top:14px}
+  .ct-field input[type=text],.ct-field input[type=tel],.ct-field input[type=email]{height:54px}
+  .ct-submit{width:100%}
+  .ct-info{flex-direction:column;align-items:center}
+}
+/* 휴대폰에서 입력할 때 화면이 확대 · 밀림 없이 그대로 있도록
+   - iOS 는 글자 크기 16px 미만 칸을 누르면 화면을 확대하므로 입력 칸은 16px 이상
+   - 칸을 눌러도 레이아웃이 튀지 않게 스크롤 고정 해제 · 탭 강조 제거 */
+@media(max-width:767px){
+  .ct-field input[type=text],.ct-field input[type=tel],.ct-field input[type=email],.ct-field textarea{font-size:16px}
+  .ct-field textarea{min-height:200px}
+  .ct-form{-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+}

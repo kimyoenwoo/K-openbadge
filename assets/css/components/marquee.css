@@ -1,0 +1,9 @@
+/* ════════════════════════════════════════════════════════════════════════
+   components/marquee.css — 옆으로 계속 흐르는 큰 배경 글자 (.brand-marquee)
+   사용: HOME About 화면, 서비스소개
+   ════════════════════════════════════════════════════════════════════════ */
+.brand-marquee{position:absolute;left:0;right:0;top:50%;z-index:0;transform:translateY(-35%);overflow:hidden;pointer-events:none;user-select:none}
+.brand-marquee-track{display:flex;width:max-content;animation:brand-marquee 60s linear infinite;will-change:transform}
+.brand-marquee span{flex:none;font-size:clamp(110px,15vw,280px);font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:#ffffff0d}
+@keyframes brand-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}}

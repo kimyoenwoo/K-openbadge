@@ -1,0 +1,49 @@
+/* ════════════════════════════════════════════════════════════════════════
+   subpage.css — 서브페이지(HOME 제외) 공통: 머리글 시작 장면 · 본문 최소 높이
+   불러오는 곳: views/common/header.jsp (HOME 이 아닐 때, 페이지별 CSS 다음)
+   동작: assets/js/layout.js
+   ════════════════════════════════════════════════════════════════════════ */
+/* 서브페이지 머리글 (views/common/header.jsp .page-head, 동작은 assets/js/layout.js)
+   배경 없이, 페이지에 들어오면 화면 가운데 큰 제목이 잠깐 보였다가 자동으로 작아지며 왼쪽 위 제자리로 이동합니다.
+   그다음 설명과 본문이 아래에서 부드럽게 나타납니다. (스크롤과 상관없이 자동) */
+.page-head,.page-head::before{background:none}
+/* 서브페이지 바탕은 흰색 (이 파일은 서브페이지에서만 불러옴) */
+html,body{background:#fff}
+.page-head::before{display:none}
+.page-head{padding:calc(var(--header-h,72px) + 44px) 0 8px;color:var(--ink)}
+.page-title{width:min(1216px,calc(100% - 48px));margin:0 auto;text-align:left}
+.page-title .eyebrow{display:none}
+.page-title h1{margin:0;width:max-content;max-width:100%;transform-origin:0 0;color:#111;font-size:clamp(30px,3.2vw,48px);font-weight:800;line-height:1.15;letter-spacing:-.04em;word-break:keep-all}
+.page-title .lead{margin-top:14px;max-width:720px;color:var(--muted);font-size:clamp(15px,1.1vw,17px);line-height:1.7;word-break:keep-all}
+/* 휴대폰: 서브페이지 양옆 여백을 메인과 같은 24px 로 맞춰 머리글과 본문 왼쪽 끝을 일치 */
+@media(max-width:767px){.page-head{padding-top:calc(var(--header-h,72px) + 28px)}.page-title,.wrap{width:calc(100% - 48px)}}
+/* 태블릿: 양옆 여백 40px 씩 (헤더 · 제목 · 본문 · 푸터 모두 같은 폭) */
+@media(min-width:768px) and (max-width:1099px){.page-title,.wrap{width:calc(100% - 80px)}}
+
+/* ── 시작 장면: 스크립트가 제목 위치를 계산할 때까지 머리글·본문을 잠깐 숨김 (깜빡임 방지) */
+html.js.pt-intro .page-title,
+html.js.pt-intro #main,
+html.js.pt-intro .footer{visibility:hidden}
+/* 큰 제목 보이는 동안: 제목만 보이고 설명·본문은 투명 */
+html.js.pt-ready .page-title{visibility:visible}
+html.js.pt-ready #main,html.js.pt-ready .footer{visibility:visible;opacity:0;transform:translateY(32px)}
+html.js.pt-ready .page-title .lead{opacity:0;transform:translateY(12px)}
+/* 이동 시작: 제목은 제자리(작게)로, 이어서 설명과 본문이 나타남 */
+html.js.pt-play .page-title h1{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+html.js.pt-play .page-title .lead{opacity:1;transform:none;transition:opacity .7s ease .75s,transform .9s cubic-bezier(.16,.84,.3,1) .75s}
+html.js.pt-play #main,html.js.pt-play .footer{opacity:1;transform:none;transition:opacity .8s ease .95s,transform 1s cubic-bezier(.16,.84,.3,1) .95s}
+/* 머리글 설명 줄바꿈(lead 의 |): 휴대폰에서는 자연스럽게 이어지도록 끔 */
+@media(max-width:767px){.page-title .lead-br{display:none}}
+/* 제목 오른쪽 버튼 (layout.jsp action-href): 포인트색, 시작 장면에서는 설명과 함께 나타남 */
+.page-title{position:relative}
+.page-action{position:absolute;right:0;top:4px;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid #0c2a3340;border-radius:999px;background:transparent;color:#0c2a33;font-size:15px;font-weight:700;letter-spacing:-.02em;transition:transform .25s,background .25s,border-color .25s,color .25s}
+.page-action:hover{border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff;transform:translateY(-2px)}
+.page-action:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+html.js.pt-ready .page-title .page-action{opacity:0}
+html.js.pt-play .page-title .page-action{opacity:1;transition:opacity .7s ease .9s,transform .25s,background .25s,border-color .25s,color .25s}
+@media(max-width:767px){.page-action{position:static;margin-top:18px;padding:11px 18px;font-size:14px}}
+/* page-fill: 서브페이지 내용이 짧아도(FAQ · 공지사항 등) 푸터가 화면 맨 아래에 붙고, 본문 영역은 최소 높이를 가짐
+   → 푸터 아래로 빈 바탕이 보이지 않음. (이 파일은 서브페이지에서만 불러오므로 메인 화면 fullPage 에는 영향 없음) */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body>#main{flex:1 0 auto;min-height:clamp(420px,52vh,640px)}
+body>.footer{flex-shrink:0}

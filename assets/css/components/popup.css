@@ -1,0 +1,110 @@
+/* 공통 팝업 (모든 페이지에서 사용, views/common/header.jsp 에서 불러옴)
+   구조:
+   <dialog class="popup">                       ← 흰 바탕 · 크게 둥근 모서리
+     <div class="popup_header">                 ← 굵은 제목 + 오른쪽 X, 아래 안쪽으로 들어간 얇은 구분선
+       <h2>제목</h2><button class="popup_close" data-close aria-label="닫기">…</button>
+     </div>
+     <div class="popup_content">…</div>      ← 내용 (팝업마다 다름, 길면 이 안에서만 스크롤)
+     <div class="popup_bottom">                 ← 왼쪽 취소(테두리) + 오른쪽 확인(포인트색, 더 넓게)
+       <button class="popup_btn">취소</button><button class="popup_btn is-primary">확인</button>
+     </div>
+   </dialog>
+   열고 닫기는 assets/js/common.js: 여는 버튼에 data-popup-open="팝업 id", 닫는 버튼에 data-close
+   내용 안에서 쓰는 선택 카드: .popup_option (선택된 카드는 .is-selected 또는 안의 input:checked) */
+.popup{width:min(560px,calc(100% - 32px));max-height:min(88vh,880px);margin:auto;padding:0;border:0;border-radius:32px;background:#fff;color:#333;box-shadow:0 40px 100px rgba(4,15,31,.28)}
+.popup.is-wide{width:min(760px,calc(100% - 32px))}
+/* 열릴 때: 아래에서 부드럽게 쭉 올라옴 / 닫힐 때(.is-closing, common.js): 부드럽게 내려가며 사라짐 */
+.popup[open]{display:flex;flex-direction:column;animation:popup-up .6s cubic-bezier(.16,1,.3,1) both}
+.popup.is-closing{animation:popup-down .38s cubic-bezier(.5,0,.75,0) both}
+.popup::backdrop{background:rgba(4,15,31,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:popup-fade .45s ease both}
+.popup.is-closing::backdrop{animation:popup-fade .38s ease reverse both}
+@keyframes popup-up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes popup-down{from{opacity:1;transform:none}to{opacity:0;transform:translateY(70px)}}
+@keyframes popup-fade{from{opacity:0}to{opacity:1}}
+
+/* 머리: 제목 + X, 구분선은 양옆 여백만큼 안쪽 */
+.popup_header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 26px;padding:26px 0 20px;border-bottom:1px solid #e4e8ed}
+.popup_header h2{margin:0;color:#111;font-size:clamp(20px,1.6vw,23px);font-weight:800;letter-spacing:-.03em}
+.popup_close{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-right:-6px;border:0;border-radius:50%;background:none;color:#8b96a1;cursor:pointer;transition:background-color .2s,color .2s}
+.popup_close:hover{background:#f1f4f7;color:#111}
+.popup_close:focus-visible{outline:2px solid #4a7cf0;outline-offset:2px}
+
+/* 내용: 길면 여기만 스크롤 */
+.popup_content{flex:1;min-height:0;overflow-y:auto;padding:20px 26px;color:#4a5560;font-size:14.5px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;overscroll-behavior:contain}
+.popup_content>:first-child{margin-top:0}
+.popup_content h3{margin:22px 0 8px;color:#111;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.popup_content p{margin:6px 0}
+.popup_content ul{margin:6px 0 10px;padding-left:20px}
+.popup_content li{margin:2px 0}
+/* 내용 속 선택 카드 (예시 이미지의 Controlled / Open 같은 것) */
+.popup_option{display:block;margin-top:10px;padding:18px 20px;border:1px solid #dde4ec;border-radius:18px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.popup_option strong{display:block;color:#111;font-size:16px;font-weight:700}
+.popup_option small{display:block;margin-top:6px;color:#5b6570;font-size:13.5px;line-height:1.5}
+.popup_option:hover{border-color:#b9c6d2}
+.popup_option.is-selected,.popup_option:has(input:checked){border-color:var(--accent,#108aad);box-shadow:0 0 0 1px var(--accent,#108aad)}
+.popup_option input{position:absolute;opacity:0;pointer-events:none}
+/* 내용 속 회색 상자 (부가 정보 묶음) */
+.popup_box{margin:14px 0;padding:16px 20px;border-radius:16px;background:#f4f7f9}
+
+/* 아래: 취소(테두리) + 확인(포인트색) */
+.popup_bottom{display:flex;gap:12px;padding:6px 26px 26px}
+.popup_btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:54px;padding:0 22px;border:1px solid #d5dce3;border-radius:999px;background:#fff;color:#333;font:inherit;font-size:16px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background-color .2s,border-color .2s,box-shadow .25s,transform .25s}
+.popup_btn:hover{border-color:#b9c6d2;background:#f6f8fa}
+.popup_btn.is-primary{flex-grow:1.8;border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff;font-weight:700;box-shadow:0 12px 26px rgba(38,140,220,.28)}
+.popup_btn.is-primary:hover{border-color:transparent;background:var(--grad);background-origin:border-box;filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 16px 32px rgba(38,140,220,.4)}
+.popup_btn:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){.popup[open],.popup.is-closing,.popup::backdrop{animation:none}}
+@media(max-width:767px){
+  .popup{border-radius:24px}
+  .popup_header{margin:0 20px;padding:22px 0 16px}
+  .popup_content{padding:16px 20px}
+  .popup_bottom{padding:4px 20px 20px}
+  .popup_btn{min-height:50px;font-size:15px}
+}
+
+/* ── 서비스 안내 팝업 (서비스 안내 팝업)
+   앱 설치 안내 팝업(pages/member.css .ai-*)과 같은 형식:
+   제목 + X → 회색 안내 문구 → (!) 강조 문구 → 회색 상자 안 번호 단락(굵은 단락 제목 + 줄) → 오늘 하루 보지 않기 / 확인 */
+.sp-content{text-align:center}
+/* 내용 제목: 헤더 아래 가운데 크고 굵게 */
+.popup_content .sp-heading{margin:6px 0 10px;color:#111;font-size:clamp(23px,2vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.04em}
+.popup_content .sp-lead{margin:4px 0 0;color:#6b7280;font-size:14px;line-height:1.65}
+.popup_content .sp-notice{margin:16px 0 0;color:#1d2a33;font-size:16.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.sp-notice b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;vertical-align:2px;border-radius:50%;background:var(--accent,#108aad);color:#fff;font-size:13px}
+.sp-notice strong{color:var(--accent,#108aad)}
+.popup_content .sp-steps{display:grid;gap:14px;margin:18px 0 4px;padding:18px 20px;border-radius:16px;background:#f4f7f9;list-style:none;text-align:left;counter-reset:sp}
+.popup_content .sp-steps li{display:flex;gap:10px;margin:0;color:#4a5560;font-size:14.5px;line-height:1.6;counter-increment:sp}
+.sp-steps li::before{content:counter(sp);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1px solid #d5dce3;border-radius:50%;background:#fff;color:#111;font-size:12px;font-weight:800}
+.sp-step-title{display:block;color:#111;font-weight:700}
+.popup_content .sp-line{margin:2px 0 0}
+.sp-line strong{color:#111}
+.sp-line.has-label{display:flex;gap:8px}
+.sp-label{flex:none;color:#111;font-weight:600}
+/* 가운데 정렬 글이 여러 줄이 될 때 마지막 줄에 한두 단어만 남지 않게 */
+.sp-heading,.sp-lead,.sp-notice{text-wrap:balance}
+/* 휴대폰: 폭을 넓게 쓰고, 글씨는 조금 크고 진하게, 단락 사이는 선으로 나눠 읽기 쉽게 */
+@media(max-width:767px){
+  .sp{width:calc(100% - 24px);max-height:calc(100dvh - 32px);border-radius:26px}
+  .sp .popup_header{margin:0 20px;padding:20px 0 14px}
+  .sp .popup_header h2{font-size:17px}
+  .sp .popup_close{width:32px;height:32px}
+  .sp .sp-content{padding:18px 20px 8px}
+  .popup_content .sp-heading{margin:2px 0 8px;font-size:22px}
+  .popup_content .sp-lead{color:#5b6570;font-size:14px;line-height:1.6}
+  .popup_content .sp-notice{margin-top:14px;font-size:15px;line-height:1.55}
+  .sp-notice b{width:20px;height:20px;margin-right:6px;font-size:12px}
+  .popup_content .sp-steps{gap:0;margin-top:16px;padding:4px 14px;border-radius:18px}
+  .popup_content .sp-steps li{gap:8px;padding:14px 0;color:#374151;font-size:15px;line-height:1.55}
+  .popup_content .sp-steps li+li{border-top:1px solid #e3e8ed}
+  .sp-steps li::before{margin-top:0}
+  .sp-step-title{margin-bottom:2px;font-size:15.5px}
+  .popup_content .sp-line{margin-top:3px;letter-spacing:-.025em}
+}
+/* 휴대폰: 확인은 꽉 찬 버튼, '오늘 하루 보지 않기'는 그 아래 밑줄 글씨로 (두 버튼이 나란히 있으면 좁아서 답답함) */
+@media(max-width:767px){
+  .sp .popup_bottom{flex-direction:column-reverse;align-items:center;gap:4px;padding-bottom:16px}
+  .sp .popup_btn{flex:none;width:100%}
+  .sp .popup_btn[data-popup-hide-today]{width:auto;min-height:40px;padding:0 12px;border:0;background:none;color:#6b7280;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .sp .popup_btn[data-popup-hide-today]:hover{color:#111;background:none}
+}

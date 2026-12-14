@@ -1,0 +1,221 @@
+/* ════════════════════════════════════════════════════════════════════════
+   layout.css — 모든 페이지의 틀
+   1. 서브페이지 머리글 영역 (.page-head · .page-title · .page-body)
+   2. 헤더 (views/common/header.jsp)
+   3. 푸터 · 맨 위로 버튼 (views/common/footer.jsp)
+   서브페이지에만 쓰는 머리글 시작 장면은 subpage.css
+   불러오는 곳: views/common/header.jsp (common.css 다음)
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 서브페이지 머리글 영역 ───────────────────────────────────────────── */
+.page-head{isolation:isolate;position:relative;background:#b6d6db url('../images/meadow.webp') center 58%/cover no-repeat;padding-bottom:64px}
+.page-head::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#d6ebe8b8 0%,#e2f1eccc 60%,#f4f8fa 100%)}
+.page-title{text-align:center;margin:40px auto 0;width:min(820px,calc(100% - 36px))}
+.page-title h1{margin:20px 0 14px;font-size:clamp(34px,4.4vw,60px);line-height:1.12;letter-spacing:-.085em;font-weight:850;word-break:keep-all}
+.page-title .lead{color:#1d3a44;font-size:clamp(15px,1.4vw,19px);line-height:1.64;word-break:keep-all}
+.page-body{padding-block:72px}
+@media(max-width:650px){.page-head{padding-bottom:40px}.page-title{margin-top:30px}.page-body{padding-block:44px}}
+/* 서브페이지 머리글: 투명 헤더 뒤로 배경 이미지가 보이도록 헤더 높이만큼 위로 확장 */
+.page-head{padding-top:calc(var(--header-h,72px) + 48px);color:#fff;background-position:center 58%}
+.page-head::before{background:linear-gradient(180deg,#000000a6 0%,#00000066 55%,#0000008c 100%)}
+.page-title{margin-top:0}
+.page-title .lead{color:#ffffffe0}
+@media(max-width:650px){.page-head{padding-top:calc(var(--header-h,72px) + 28px)}}
+
+/* ── 2. 헤더 ─────────────────────────────────────────────────────── */
+
+/* 헤더는 투명하고 페이지 맨 위 배경(HOME 영상, 서브페이지 머리글 이미지) 위에 겹쳐 표시됩니다. */
+.site-header{position:absolute;inset:0 0 auto;z-index:20;background:transparent;color:var(--header-text);border-bottom:1px solid var(--header-line)}
+.site-header .bar{height:var(--header-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+
+.site-header .logo{justify-self:start;display:inline-flex;align-items:center}
+.site-header .logo img{width:160px;height:auto}
+
+.gnb{display:flex;align-items:center;gap:clamp(24px,3.4vw,52px);font-size:16px;font-weight:700;letter-spacing:-.02em}
+.gnb a{position:relative;padding:8px 0;opacity:.92;transition:opacity .18s}
+.gnb a:hover,.gnb a[aria-current=page]{opacity:1}
+.gnb a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+.gnb a:hover::after,.gnb a[aria-current=page]::after{transform:scaleX(1)}
+
+.header-actions{justify-self:end;display:flex;align-items:center;gap:22px}
+/* 헤더 문의하기: 평소에는 라인(헤더 글자색), 마우스를 올리거나 문의 페이지일 때 그라데이션으로 채움 */
+.btn-accent{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:1px solid color-mix(in srgb,var(--header-text) 45%,transparent);border-radius:999px;background:transparent;color:var(--header-text);font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transition:color .25s,border-color .25s,box-shadow .25s}
+.btn-accent:hover,.btn-accent[aria-current=page]{border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff;box-shadow:0 8px 20px rgba(38,140,220,.3)}
+.header-login{font-size:14px;font-weight:700;opacity:.85}
+.header-login:hover,.header-login[aria-current=page]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;padding:6px 2px}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";border:5px solid transparent;border-top:6px solid currentColor;margin-top:6px}
+.lang ul{position:absolute;right:0;top:calc(100% + 10px);min-width:120px;margin:0;padding:6px;list-style:none;background:#1b1e1d;border:1px solid var(--header-line);border-radius:12px;box-shadow:0 12px 30px #0006}
+.lang li a,.lang li span{display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600}
+.lang li a:hover{background:#ffffff14}
+.lang li span{opacity:.45}
+
+.menu-toggle{display:none;justify-self:end;width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;margin:auto;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-toggle span{position:relative}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.site-header.is-open .menu-toggle span{background:transparent}
+.site-header.is-open .menu-toggle span::before{transform:translateY(7px) rotate(45deg)}
+.site-header.is-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+
+@media(max-width:900px){
+  .site-header .bar{grid-template-columns:1fr auto}
+  .site-header .logo img{width:132px}
+  .menu-toggle{display:block}
+  .gnb,.header-actions{display:none}
+  .site-header.is-open{background:var(--header-bg)}
+  .site-header.is-open .gnb{display:flex;grid-column:1/-1;flex-direction:column;align-items:stretch;gap:0;padding-bottom:8px;font-size:17px}
+  .site-header.is-open .gnb a{padding:14px 0;border-top:1px solid var(--header-line)}
+  .site-header.is-open .gnb a::after{display:none}
+  .site-header.is-open .header-actions{display:flex;grid-column:1/-1;justify-self:stretch;justify-content:space-between;padding:6px 0 18px}
+  .site-header.is-open .bar{height:auto;min-height:var(--header-h);row-gap:0}
+}
+
+/* 로고: 어두운 배경용(흰색)과 밝은 배경용 두 장. 기본은 흰색 */
+.site-header .logo .logo-dark{display:none}
+/* HOME fullPage: 밝은 섹션이 화면에 있으면 헤더를 어두운 글자로 (body.fp-theme-light, assets/js/pages/home.js) */
+.site-header{transition:color .4s,border-color .4s}
+body.fp-theme-light:not(.fp-responsive) .site-header{--header-text:#0c2a33;--header-line:#0c2a331f}
+body.fp-theme-light:not(.fp-responsive) .site-header .logo .logo-light{display:none}
+body.fp-theme-light:not(.fp-responsive) .site-header .logo .logo-dark{display:block}
+body.fp-theme-light:not(.fp-responsive) .menu-toggle span,body.fp-theme-light:not(.fp-responsive) .menu-toggle span::before,body.fp-theme-light:not(.fp-responsive) .menu-toggle span::after{background:#0c2a33}
+
+/* ────────────────────────────────────────────────────────────
+   헤더 고정 + 아래로 글씨가 지나갈 때 흐림(블러) 배경
+   - 맨 위(HOME 첫 화면, 서브페이지 맨 위)에서는 지금처럼 투명
+   - 내려가면 layout.js 가 .is-scrolled 를 붙여 반투명 배경 + 블러
+   - 헤더 아래 화면이 밝으면(.on-light) 어두운 글씨, 내려간 상태면 밝은 반투명 배경
+   블러는 ::before 에 줍니다. (헤더 자체에 backdrop-filter 를 주면 안의 모바일 메뉴 패널(position:fixed)이 헤더 안에 갇힘)
+   ──────────────────────────────────────────────────────────── */
+.site-header{position:fixed;isolation:isolate}
+.site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:transparent;transition:background .35s}
+.site-header.is-scrolled::before{background:rgba(10,12,12,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.site-header.is-scrolled.on-light::before{background:rgba(255,255,255,.72)}
+.site-header.on-light{--header-text:#0c2a33;--header-line:#0c2a331f}
+.site-header.on-light .logo .logo-light{display:none}
+.site-header.on-light .logo .logo-dark{display:block}
+.site-header.on-light .menu-toggle span,
+.site-header.on-light .menu-toggle span::before,
+.site-header.on-light .menu-toggle span::after{background:#0c2a33}
+
+/* PC: 메뉴 묶음(.nav-panel)은 상자 없이 원래 헤더 한 줄 배치(로고 · 메뉴 · 버튼) 그대로 */
+.nav-panel{display:contents}
+
+/* ── 모바일(900px 이하): 메뉴가 오른쪽에서 부드럽게 밀려 나옴 */
+@media(max-width:900px){
+  .site-header.is-open{background:transparent}
+  .site-header.is-open .bar{height:var(--header-h);min-height:0}
+  .nav-panel{position:fixed;z-index:-1;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(340px,86vw);padding:calc(var(--header-h) + 12px) 28px 32px;background:#0d0f0e;color:#fff;box-shadow:-20px 0 60px rgba(0,0,0,.35);transform:translateX(100%);visibility:hidden;overflow-y:auto;transition:transform .45s cubic-bezier(.22,.8,.3,1),visibility 0s linear .45s}
+  .site-header.is-open .nav-panel{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,.8,.3,1),visibility 0s}
+  /* 패널 뒤 화면은 어둡게 (누르면 닫힘: layout.js) */
+  .site-header::after{content:"";position:fixed;inset:0;z-index:-2;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s}
+  .site-header.is-open::after{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+  /* 패널 안 메뉴 */
+  .gnb,.site-header.is-open .gnb{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;font-size:18px}
+  .gnb a,.site-header.is-open .gnb a{padding:16px 0;border-top:0;border-bottom:1px solid #ffffff1f;color:#fff;opacity:1}
+  .gnb a::after{display:none}
+  .gnb a[aria-current=page]{color:#5fd4f2}
+  .header-actions,.site-header.is-open .header-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;margin-top:28px;padding:0}
+  .header-actions .btn-accent{justify-content:center;min-height:48px;border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff} /* 모바일 메뉴 안에서는 채운 버튼 */
+  .header-login{color:#fff;text-align:center;padding:10px 0}
+  /* 열렸을 때: 닫기(X) 버튼은 흰색, 로고는 패널 뒤 어두운 화면 위라 잠시 숨김 */
+  .site-header.is-open.is-open.is-open .menu-toggle span::before,
+  .site-header.is-open.is-open.is-open .menu-toggle span::after{background:#fff}
+  .site-header.is-open.is-open.is-open .menu-toggle span{background:transparent}
+  /* 열렸을 때는 맨 위로 버튼(z-index 40)보다 위에 */
+  .site-header.is-open{z-index:60}
+  .site-header.is-open.is-open::before{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .site-header .logo{transition:opacity .3s}
+  .site-header.is-open .logo{opacity:0;pointer-events:none}
+  .menu-toggle{position:relative;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){.nav-panel,.site-header::after,.site-header::before{transition:none!important}}
+
+/* 메뉴 마우스 올림 / 현재 페이지: 밑줄 없이 글씨색만 포인트색으로
+   어두운 헤더 위에서는 잘 보이도록 밝은 포인트색, 밝은 헤더(흰 화면 위)에서는 기본 포인트색 */
+.site-header{--nav-hover:#3fc3e8}
+body.fp-theme-light:not(.fp-responsive) .site-header,
+.site-header.on-light{--nav-hover:var(--accent)}
+.gnb a::after{display:none}
+.gnb a{transition:color .2s,opacity .2s}
+.gnb a:hover,.gnb a[aria-current=page]{color:var(--nav-hover);opacity:1}
+.header-login{transition:color .2s,opacity .2s}
+.header-login:hover,.header-login[aria-current=page]{color:var(--nav-hover);opacity:1;text-decoration:none}
+@media(max-width:900px){.gnb a:hover,.gnb a[aria-current=page],.header-login:hover{color:#5fd4f2}}
+
+/* ── 3. 푸터 · 맨 위로 버튼 ───────────────────────────────────────────── */
+/* 공통 푸터 (views/common/footer.jsp)
+   연회색 바탕 / 왼쪽: 로고 2개 · 회사 정보 · 약관 링크 · 저작권, 오른쪽: GS 인증 로고
+   글자: 항목명은 연하게, 값은 진하게 / 칸 사이는 얇은 세로선 / 저작권은 가장 작고 연하게 */
+.footer{padding:clamp(36px,4.4vw,52px) 0 clamp(36px,4vw,48px);background:#f2f3f5;border-top:1px solid #e4e7eb;color:#555c63;font-size:13px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
+.footer-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+
+/* 로고: K-OpenBadge 와 소프트제국을 한 줄에, 사이에 얇은 세로선 */
+.footer-logos{display:flex;align-items:center;gap:18px}
+.footer .logo{display:inline-flex}
+.footer .logo img{width:140px;height:auto}
+.footer-company{width:auto;height:28px;padding-left:18px;border-left:1px solid #d3d8de}
+
+/* 회사 정보 */
+.footer-meta{margin-top:22px;font-style:normal;overflow:hidden}
+.footer-meta p+p{margin-top:4px}
+/* 칸 구분선은 각 칸 앞(::before)에 그리고, 줄 맨 앞에 온 구분선은 왼쪽으로 밀어 넣어 가림 → 줄이 바뀌어도 줄 끝 · 줄 앞에 구분선이 남지 않음 */
+.footer-meta p{display:flex;flex-wrap:wrap;margin-left:-25px}
+.footer-meta span{display:inline-block}
+.footer-meta span::before{content:"";display:inline-block;width:1px;height:10px;margin:0 12px;background:#c9ced4;vertical-align:-1px}
+.footer-meta em{margin-right:6px;font-style:normal;color:#8b939b}
+.footer-meta a{color:inherit}
+.footer-meta a:hover,.footer-policy a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* 약관 링크: 개인정보처리방침은 법적으로 눈에 띄게 (굵게 + 포인트색) */
+.footer-policy{display:flex;gap:20px;margin-top:20px;font-size:13px}
+.footer-policy a{color:#30363c;font-weight:600}
+.footer-policy a.is-strong{color:var(--accent,#108aad);font-weight:800}
+
+.footer-copy{margin-top:10px;color:#98a0a7;font-size:12px;letter-spacing:0}
+.footer-gs-wrap{flex:none;display:block;margin-top:4px}
+.footer-gs{display:block;width:104px;height:auto}
+
+@media(max-width:760px){
+  .footer{font-size:12.5px}
+  .footer-grid{flex-direction:column;gap:20px} /* GS 로고는 맨 아래 */
+  .footer-gs{width:72px}
+  .footer-gs-wrap{margin-top:0}
+  .footer .logo img{width:120px}
+  .footer-company{height:24px}
+  .footer-meta p{display:block;margin-left:0}
+  .footer-meta span{display:block}
+  .footer-meta span::before{display:none}
+  .footer-meta p+p{margin-top:0}
+}
+
+/* 어두운 푸터 (footer.jsp 를 theme=dark 로 불러온 페이지, 예: 서비스소개)
+   본문 남색보다 한 단계 더 어둡게 + 맨 위 얇은 빛 선. 소프트제국 로고는 흰색 버전(logo_w.svg), GS 로고는 작은 흰 바탕 위에 */
+.footer.is-dark{position:relative;background:#020a15;border-top:0;color:rgba(220,232,240,.62)}
+.footer.is-dark::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(95,220,242,.45),transparent)}
+.footer.is-dark .footer-company{border-left-color:rgba(255,255,255,.16)}
+.footer.is-dark .footer-meta span::before{background:rgba(255,255,255,.16)}
+.footer.is-dark .footer-meta em{color:rgba(220,232,240,.42)}
+.footer.is-dark .footer-policy a{color:rgba(255,255,255,.88)}
+.footer.is-dark .footer-policy a.is-strong{color:#fff}
+.footer.is-dark .footer-copy{color:rgba(220,232,240,.38)}
+.footer.is-dark .footer-gs-wrap{padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.footer.is-dark .footer-gs{width:84px}
+@media(max-width:760px){.footer.is-dark .footer-gs-wrap{padding:8px 10px;border-radius:12px}.footer.is-dark .footer-gs{width:60px}}
+
+/* 맨 위로 버튼 (views/common/footer.jsp .top-btn, assets/js/layout.js)
+   오른쪽 아래 고정 (휴대폰에서는 조금 작게). 맨 위에서는 숨고 내려가면 나타남 */
+.top-btn{position:fixed;z-index:40;right:clamp(16px,2.6vw,44px);bottom:clamp(24px,4vh,44px);display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:50%;background:#222;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.06);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
+.top-btn.is-show{opacity:1;visibility:visible;transform:none}
+.top-btn:hover{background:#000;transform:translateY(-3px)}
+.top-btn:focus-visible{outline:2px solid var(--accent,#108aad);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.top-btn{transition:none}}
+/* 어두운 배경 위에 있을 때(layout.js 가 .on-dark 를 붙임)는 반투명 흰색 버튼으로 살짝 보이게 */
+.top-btn.on-dark{background:rgba(255,255,255,.16);box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top-btn.on-dark:hover{background:rgba(255,255,255,.28)}
+/* 휴대폰: 조금 작게, 화면 끝에 가깝게 */
+@media(max-width:760px){.top-btn{display:grid;right:16px;bottom:20px;width:46px;height:46px}.top-btn svg{width:20px;height:20px}}

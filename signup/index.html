@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<script>(function(r){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('pt-intro');setTimeout(function(){r.classList.remove('pt-intro')},3000)})(document.documentElement)</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
+<meta name="description" content="블록체인 기반 디지털 자격증명 플랫폼 K-OpenBadge. 배지 발급, 검증과 공유, 이용가이드를 살펴보세요.">
+<title>회원가입 | K-OpenBadge</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components/button.css">
+<link rel="stylesheet" href="../assets/css/components/popup.css">
+<link rel="stylesheet" href="../assets/css/components/toast.css">
+<link rel="stylesheet" href="../assets/css/components/rise.css">
+<link rel="stylesheet" href="../assets/css/pages/member.css">
+<link rel="stylesheet" href="../assets/css/subpage.css"><script src="../assets/js/common.js" defer></script><script src="../assets/js/layout.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<!-- component:header -->
+<header class="site-header">
+  <div class="bar wrap">
+    <a class="logo" href="../index.html" aria-label="K-OpenBadge 홈"><img class="logo-light" src="../assets/images/brand_w.svg" alt="K-OpenBadge" width="160" height="25"><img class="logo-dark" src="../assets/images/brand.webp" alt="" width="160" height="27" aria-hidden="true"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="메뉴 열기"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
+    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../about/index.html">서비스소개</a><a href="../guide/index.html">이용가이드</a><a href="../notices/index.html">공지사항</a><a href="../faq/index.html">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn-accent" href="../contact/index.html">문의하기</a>
+      <a class="header-login" href="../login/index.html">로그인</a>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /component:header -->
+<section class="page-head" data-theme="light">
+  <div class="page-title">
+    <p class="eyebrow">회원가입</p><h1>회원가입</h1>
+    <p class="lead">포트폴리오 미리보기입니다. 실제 개인정보 대신 예시를 입력해 주세요.</p></div>
+</section>
+<main id="main">
+  <section class="wrap lg" aria-label="회원가입 방식">
+    <div class="lg-grid">
+      <div class="lg-card su-card" aria-labelledby="su-qr-title">
+        <div class="lg-head"><h2 id="su-qr-title">간편 QR 로그인 <span>(DID)</span></h2><p>앱 설치 · DID 방식 회원가입</p></div>
+        <div class="su-body">
+          <span class="su-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>
+          <p class="su-desc">간편 QR 로그인 방식은 앱을 설치하여 <strong>DID 방식으로 회원가입</strong> 하며, 이후 로그인 시 <strong>아이디 및 비밀번호 없이 DID 방식으로 로그인</strong>이 가능합니다. 또한 오픈배지를 휴대폰 지갑에 보관하여 사용자가 관리를 할 수 있습니다.</p>
+        </div>
+        <button type="button" class="lg-btn" data-popup-open="app-install">APP 설치하기</button>
+      </div>
+      <form class="lg-card su-card su-form" aria-labelledby="su-id-title" novalidate method="dialog" autocomplete="off">
+        <div class="lg-head"><h2 id="su-id-title">아이디 / 패스워드 방식</h2><p>웹 브라우저 회원가입</p></div>
+        <div class="su-body">
+          <p class="su-desc">아이디 / 패스워드 방식은 웹 기반으로 브라우저를 통하여 <strong>휴대폰 및 PC에서 아이디/패스워드를 입력한 후 로그인</strong>하는 방식입니다.</p>
+          <div class="lg-fields su-fields">
+            <label class="lg-field su-field"><b>이름</b><input name="name" type="text" autocomplete="name" placeholder="이름" required><em class="lg-err">이름을 입력해 주세요.</em></label>
+            <label class="lg-field su-field"><b>생년월일</b><input name="birth" type="text" inputmode="numeric" maxlength="8" autocomplete="bday" placeholder="예: 19900101" required><em class="lg-err">생년월일 8자리를 입력해 주세요.</em></label>
+            <label class="lg-field su-field"><b>아이디</b><input name="email" type="email" autocomplete="email" placeholder="예: example@swempire.co.kr" required><em class="lg-err">아이디(이메일)를 확인해 주세요.</em></label>
+          </div>
+        </div>
+        <button class="lg-btn is-primary" type="submit">인증요청</button>
+      </form>
+    </div>
+    <p class="fd-foot su-foot">이미 회원이신가요? <a href="../login/index.html">로그인</a></p>
+  </section>
+</main>
+<!-- component:app-install -->
+<dialog class="popup" id="app-install" aria-labelledby="app-install-title">
+  <div class="popup_header">
+    <h2 id="app-install-title">K-OpenBadge 앱 설치 안내</h2>
+    <button type="button" class="popup_close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="popup_content ai-pop">
+    <div class="ai-qr"><img src="../assets/images/qrCode.png" width="169" height="163" alt="K-OpenBadge 앱 설치 QR 코드"></div>
+    <p class="ai-scan">휴대폰 카메라로 QR 코드를 스캔해 주세요.</p>
+    <p class="ai-notice"><b aria-hidden="true">!</b>APP을 설치해주셔야 <strong>지갑 서비스</strong>의 이용이 가능해집니다.</p>
+    <ol class="ai-steps">
+      <li><span>Play스토어 / App스토어에서 <strong class="ai-nowrap">"K-OpenBadge"</strong>를 검색해서 다운로드해 주세요.</span></li>
+      <li><span>APP을 통해서 <strong>본인인증</strong>을 진행하여 회원가입을 해주세요.</span></li>
+      <li><span><strong>간편인증</strong>을 등록해주세요.</span></li>
+      <li><span>가입완료 후 APP을 통해 <strong>QR스캔 및 인증수단 인증</strong>으로 로그인을 할 수 있습니다.</span></li>
+    </ol>
+  </div>
+  <div class="popup_bottom"><button type="button" class="popup_btn is-primary" data-close>확인</button></div>
+</dialog>
+<!-- /component:app-install -->
+<script src="../assets/js/pages/member.js" defer></script>
+<!-- component:footer -->
+<footer class="footer" data-theme="light">
+  <div class="wrap footer-grid">
+    <div class="footer-info">
+      <div class="footer-logos">
+        <a class="logo" href="../index.html" aria-label="K-OpenBadge 홈"><img src="../assets/images/brand.webp" alt="K-OpenBadge" width="132" height="22"></a>
+        <img class="footer-company" src="../assets/images/company_logo.png" alt="㈜소프트제국" width="118" height="36" loading="lazy" decoding="async">
+      </div>
+      <address class="footer-meta">
+        <p><span>㈜소프트제국</span><span><em>사업자등록번호</em>620-88-00836</span><span><em>대표자</em>최명수</span><span><em>e-mail</em><a href="mailto:K-OpenBadge@swempire.co.kr">K-OpenBadge@swempire.co.kr</a></span></p>
+        <p><span>경기도 고양시 덕양구 서정로9 소프트제국 빌딩</span><span><em>대표번호</em><a href="tel:+82319720409">031-972-0409</a></span><span><em>FAX</em>070-8230-0409</span></p>
+      </address>
+      <nav class="footer-policy" aria-label="약관 및 정책"><a href="../terms/index.html">이용약관</a><a class="is-strong" href="../privacy/index.html">개인정보처리방침</a></nav>
+      <p class="footer-copy">COPYRIGHTS &copy; SWEMPIRE Co.,Ltd. All rights reserved.</p>
+    </div>
+    <span class="footer-gs-wrap"><img class="footer-gs" src="../assets/images/GS_logo.svg" alt="GS 인증 1등급 (Good Software)" width="104" height="69" loading="lazy" decoding="async"></span>
+  </div>
+</footer>
+<!-- /component:footer -->
+<!-- component:top-button -->
+<button class="top-btn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<!-- /component:top-button -->
+</body>
+</html>

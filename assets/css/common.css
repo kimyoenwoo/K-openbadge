@@ -1,0 +1,38 @@
+/* ════════════════════════════════════════════════════════════════════════
+   common.css — 모든 페이지 공통 기본 스타일
+   폰트(SUIT) · 디자인 값(:root 변수) · 기본 초기화 · 공통 클래스(.wrap, .eyebrow, .skip, .sr-only, .empty)
+   불러오는 곳: views/common/header.jsp (맨 처음)
+   색 · 간격을 바꿀 때는 아래 :root 변수부터 확인합니다.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── 디자인 값 (색 · 헤더 높이) ─────────────────────────────────────────── */
+:root{--header-h:72px;--header-bg:#0d0f0e;--header-line:#ffffff2e;--header-text:#fff;--accent:#108aad;--accent-hover:#1a9cc2;
+  /* 버튼은 두 종류만: 주요 실행 = 그라데이션(--grad) / 이동 · 보조 = 흰 바탕 또는 투명 라인 */
+  --grad:linear-gradient(90deg,#4262dc 0%,#26bbdc 100%)}
+
+/* ── 폰트 · 기본 초기화 · 공통 클래스 ──────────────────────────────────────── */
+@font-face{font-family:SUIT;src:url('../fonts/SUIT-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#0c2a33;--muted:#4a5f66;--paper:#f4f8fa;--line:#dbe6ea;--green:#0b4f63;--lime:#c9eaf4;font-family:SUIT,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #108aad;outline-offset:5px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+.wrap{width:min(1216px,calc(100% - 64px));margin-inline:auto}
+.skip{position:fixed;z-index:5;left:12px;top:12px;padding:12px;background:#fff;transform:translateY(-160%)}
+.skip:focus{transform:none}
+section[id]{scroll-margin-top:25px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:750;letter-spacing:.005em}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#108aad}
+.empty{padding:22px 0;color:var(--muted)}
+@media(max-width:900px){.wrap{width:calc(100% - 42px)}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.page-title .eyebrow{padding:8px 14px;border:1px solid #ffffff99;border-radius:999px;background:#f3fffb5c}
+.page-title .eyebrow{border-color:#ffffff66;background:#ffffff1f}
+.page-title .eyebrow::before{background:var(--accent,#108aad)}
+/* 화면에는 숨기고 스크린리더에만 읽히는 글 */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

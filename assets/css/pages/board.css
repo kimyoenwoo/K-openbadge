@@ -1,0 +1,14 @@
+/* ════════════════════════════════════════════════════════════════════════
+   pages/board.css — 공지사항 · FAQ 목록 (views/notices, views/faq)
+   펼치기 · 닫기 동작은 assets/js/pages/board.js
+   ════════════════════════════════════════════════════════════════════════ */
+.news{display:grid;align-content:start}
+.news details{border-bottom:1px solid #d0dfe5}
+.news details:first-child{border-top:1px solid #d0dfe5}
+.news summary{cursor:pointer;min-height:67px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:13px 0;list-style:none;font-weight:750}
+.news summary::-webkit-details-marker{display:none}
+.news summary::after{content:'+';font-size:21px;color:#108aad}
+.news details[open] summary::after{content:'−'}
+.news time{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.news details p{margin:0 18px 20px 0;color:var(--muted);line-height:1.65;white-space:pre-line}
+@media(max-width:650px){.news summary{min-height:58px;gap:8px;font-size:14px}.news time{font-size:11px}}

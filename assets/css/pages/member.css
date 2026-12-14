@@ -1,0 +1,112 @@
+/* 회원 화면: 로그인 · 회원가입 · 아이디/비밀번호 찾기 · 앱 설치 안내 팝업
+   ── 서비스 로그인 (views/login/index.jsp, 동작 assets/js/pages/member.js)
+   왼쪽 간편 QR 로그인(DID) · 오른쪽 ID 로그인, 두 카드 아래에 버튼이 같은 높이로 맞춰짐 */
+.lg{padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,120px)}
+.lg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lg-card{display:flex;flex-direction:column;margin:0;padding:clamp(26px,3vw,40px);border:1px solid #e3e8ee;border-radius:28px;background:#fff;box-shadow:0 30px 70px rgba(12,42,51,.06)}
+.lg-head{padding-bottom:18px;border-bottom:1px solid #e4e8ed}
+.lg-head h2{margin:0;color:#111;font-size:clamp(20px,1.6vw,23px);font-weight:800;letter-spacing:-.03em}
+.lg-head h2 span{color:var(--accent,#108aad)}
+.lg-head p{margin:6px 0 0;color:#6b7280;font-size:14px;word-break:keep-all}
+/* QR: 흐린 예시 무늬 + 가운데 생성 버튼 */
+.lg-qr{position:relative;display:grid;place-items:center;flex:1;margin:26px 0;padding:28px;border-radius:20px;background:#f6f8fa}
+.lg-qr-art{width:min(220px,70%);height:auto;color:#c9d1d9;filter:blur(1.5px)}
+.lg-qr-gen{position:absolute;padding:14px 26px;border:0;border-radius:16px;background:#fff;color:#111;font:inherit;font-size:16px;font-weight:700;box-shadow:0 14px 34px rgba(12,42,51,.16);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.lg-qr-gen:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(12,42,51,.22)}
+.lg-qr-gen:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+/* ID 로그인 */
+.lg-fields{display:grid;gap:14px;margin-top:26px}
+.lg-field span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lg-field input{display:block;width:100%;height:60px;padding:0 22px;border:1px solid #dde4ec;border-radius:16px;background:#f6f8fa;color:#111;font:inherit;font-size:16px;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.lg-field input::placeholder{color:#8b96a1;letter-spacing:.02em}
+.lg-field input:focus{outline:0;border-color:var(--accent,#108aad);background:#fff;box-shadow:0 0 0 4px rgba(16,138,173,.12)}
+.lg-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 auto;padding-bottom:26px}
+.lg-check{display:inline-flex;align-items:center;gap:10px;color:#333;font-size:14.5px;cursor:pointer}
+.lg-check input{position:absolute;opacity:0;pointer-events:none}
+.lg-box{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #b7c2cd;border-radius:7px;background:#fff;transition:all .2s}
+.lg-check input:checked+.lg-box{border-color:transparent;background:var(--accent,#108aad)}
+.lg-check input:checked+.lg-box::after{content:"";width:10px;height:6px;margin-top:-3px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.lg-check input:focus-visible+.lg-box{outline:2px solid #4a7cf0;outline-offset:2px}
+.lg-links{display:flex;align-items:center;font-size:14px}
+.lg-links a{color:#4a5560}
+.lg-links a+a::before{content:"";display:inline-block;width:1px;height:11px;margin:0 12px;background:#cfd6dd;vertical-align:-1px}
+.lg-links a:hover{color:var(--accent,#108aad)}
+/* 버튼 (두 카드 맨 아래, 같은 높이) */
+.lg-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:1px solid #d5dce3;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:background-color .2s,border-color .2s,transform .25s,box-shadow .25s}
+.lg-btn:hover{border-color:#b9c6d2;background:#f6f8fa}
+.lg-btn.is-primary{border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff;box-shadow:0 12px 26px rgba(38,140,220,.28)}
+.lg-btn.is-primary:hover{background:var(--grad);background-origin:border-box;filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 16px 32px rgba(38,140,220,.4)}
+.lg-btn:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+@media(max-width:900px){.lg-grid{grid-template-columns:1fr}.lg-qr{margin:22px 0}}
+@media(max-width:767px){.lg-card{border-radius:22px}.lg-field input{height:54px}.lg-btn{min-height:54px}.lg-opts{flex-direction:column;align-items:flex-start}}
+/* 휴대폰에서 입력할 때 화면이 확대 · 밀리지 않게: 입력 글자 16px 이상 (iOS 자동 확대 방지) */
+@media(max-width:767px){.lg-field input{font-size:16px}.lg-form{-webkit-tap-highlight-color:transparent}}
+/* 빈 칸 표시: 빨간 테두리 + 칸 아래 빨간 글씨 (화면 아래 검은 토스트와 함께) */
+.lg-err{display:none;margin:8px 4px 0;color:#e5484d;font-size:13.5px;font-style:normal}
+.lg-field.is-invalid .lg-err{display:block}
+.lg-field.is-invalid input{border-color:#e5484d;background:#fff}
+
+/* ── 아이디 찾기 · 비밀번호 찾기 (views/find-id, views/find-pw, 동작 assets/js/pages/member.js) — 로그인 카드와 같은 모양 */
+.fd{padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,120px)}
+.fd-card{max-width:760px;margin:0 auto;padding:clamp(26px,3.4vw,48px);border:1px solid #e3e8ee;border-radius:28px;background:#fff;box-shadow:0 30px 70px rgba(12,42,51,.06)}
+.fd-step>.lg-btn{margin-top:14px}
+.fd-field{display:block;margin-top:26px}
+.fd-verify{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(240px,100%);margin:32px auto 0;padding:26px 20px 22px;border:1px solid #dde4ec;border-radius:22px;background:#fff;color:#111;font:inherit;cursor:pointer;box-shadow:0 14px 34px rgba(12,42,51,.07);transition:border-color .2s,box-shadow .25s,transform .25s}
+.fd-verify:hover{border-color:var(--accent,#108aad);transform:translateY(-3px);box-shadow:0 20px 44px rgba(16,138,173,.16)}
+.fd-verify:focus-visible{outline:2px solid #4a7cf0;outline-offset:3px}
+.fd-verify-icon{display:grid;place-items:center;width:88px;height:88px;margin-bottom:6px;border-radius:24px;background:#f1f7f9;color:#1d2a33}
+.fd-verify strong{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.fd-verify small{color:#8a909c;font-size:13px}
+.fd-lead{margin:26px 0 0;color:#333;font-size:15px;line-height:1.7;text-align:center;word-break:keep-all}
+.fd-lead strong{color:#111}
+.fd-info{margin-top:28px;padding:22px 24px;border-radius:18px;background:#f6f8fa}
+.fd-info h3{margin:0 0 6px;color:#111;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.fd-info h3.is-notice{margin-top:18px;color:var(--accent,#108aad)}
+.fd-info h3.is-notice::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--accent,#108aad);color:#fff;font-size:11px;vertical-align:1px}
+.fd-info p{margin:0;color:#4a5560;font-size:14px;line-height:1.7;word-break:keep-all}
+.fd-foot{margin:28px 0 0;padding-top:22px;border-top:1px solid #eef0f3;color:#555;font-size:14.5px;text-align:center}
+.fd-foot a{white-space:nowrap;margin-left:6px;color:var(--accent,#108aad);font-weight:700}
+.fd-foot span{margin-left:8px;color:#c5ccd3}
+/* 비밀번호 찾기 단계 표시 */
+.fd-steps{display:flex;gap:8px;margin:0 0 26px;padding:0;list-style:none;counter-reset:fd}
+.fd-steps li{flex:1;word-break:keep-all;line-height:1.45;padding-top:10px;border-top:3px solid #e4e8ed;color:#9aa3ab;font-size:13px;font-weight:700;counter-increment:fd}
+.fd-steps li::before{content:counter(fd) ". "}
+.fd-steps li.is-on{border-color:var(--accent,#108aad);color:var(--accent,#108aad)}
+.fd-step[hidden]{display:none}
+.fd-step{animation:fd-in .5s cubic-bezier(.16,1,.3,1)}
+@keyframes fd-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fd-id{color:var(--accent,#108aad)}
+@media(prefers-reduced-motion:reduce){.fd-step{animation:none}}
+@media(max-width:767px){.fd-card{border-radius:22px}.fd-lead br{display:none}.fd-steps li{font-size:12px}}
+
+/* ── 회원가입 (views/signup, 동작 assets/js/pages/member.js) — 로그인 카드와 같은 모양 */
+.su-body{display:flex;flex-direction:column;flex:1;padding:26px 0}
+.su-icon{display:grid;place-items:center;width:64px;height:64px;margin:6px auto 18px;border-radius:20px;background:#f1f7f9;color:var(--accent,#108aad)}
+.su-desc{margin:0;color:#4a5560;font-size:15.5px;line-height:1.8;text-align:center;word-break:keep-all}
+.su-desc strong{color:#111}
+.su-card:first-child .su-body{justify-content:center}
+.su-fields{margin-top:24px}
+.su-field{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:0 12px}
+.su-field b{color:#111;font-size:14.5px;font-weight:700}
+.su-field .lg-err{grid-column:2}
+.su-foot{border-top:0;padding-top:0}
+@media(max-width:767px){.su-field{grid-template-columns:1fr}.su-field b{margin-bottom:8px}.su-field .lg-err{grid-column:1}.su-field input{font-size:16px}.su-desc{font-size:15px}}
+
+
+/* ── 앱 설치 안내 팝업 (views/common/app-install-popup.jsp) — 회원가입 · 로그인의 "APP 설치하기" */
+.ai-pop{text-align:center}
+.ai-qr{display:grid;place-items:center;width:min(220px,70%);aspect-ratio:1;margin:8px auto 0;padding:18px;border:1px solid #e3e8ee;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(12,42,51,.08)}
+.ai-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.popup_content .ai-scan{margin:14px 0 0;color:#6b7280;font-size:14px}
+.popup_content .ai-notice{margin:22px 0 0;color:#1d2a33;font-size:16.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+.ai-notice strong{color:var(--accent,#108aad)}
+.ai-notice b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--accent,#108aad);color:#fff;font-size:13px;vertical-align:2px}
+.popup_content .ai-steps{display:grid;gap:8px;margin:18px 0 4px;padding:18px 20px;border-radius:16px;background:#f4f7f9;list-style:none;text-align:left;counter-reset:ai}
+.popup_content .ai-steps li{display:flex;gap:10px;margin:0;color:#4a5560;font-size:14.5px;line-height:1.6;counter-increment:ai}
+.ai-steps li::before{content:counter(ai);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1px solid #d5dce3;border-radius:50%;background:#fff;color:#111;font-size:12px;font-weight:800}
+.ai-steps strong{color:#111}
+.ai-nowrap{white-space:nowrap}
+@media(max-width:767px){.ai-qr{width:min(190px,64%);padding:14px}.popup_content .ai-notice{font-size:15.5px}.popup_content .ai-steps{padding:16px}}
+/* 높이가 낮은 화면(태블릿 가로 등): 팝업이 스크롤 없이 한 번에 보이도록 QR · 간격 축소 */
+@media(max-height:900px) and (min-width:768px){.ai-qr{width:170px;padding:14px;margin-top:0}.popup_content .ai-scan{margin-top:10px}.popup_content .ai-notice{margin-top:14px}.popup_content .ai-steps{margin-top:12px;padding:14px 18px;gap:6px}}
+@media(max-height:780px) and (min-width:768px){.ai-qr{width:140px;padding:10px;border-radius:18px}.popup_content .ai-steps li{font-size:14px;line-height:1.5}.popup_content .ai-notice{font-size:15.5px}}

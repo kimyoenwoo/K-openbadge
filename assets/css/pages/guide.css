@@ -1,0 +1,119 @@
+/* 이용가이드 (views/guide/index.jsp)
+   한 단락 = 왼쪽 글(제목 · 설명 · 단계) + 오른쪽 영상 상자. 폭은 서비스소개와 같은 .wrap */
+.gd-row{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,4.4vw,72px);padding:clamp(56px,8vw,112px) 0}
+.gd-title{margin:0;color:#111;font-size:clamp(22px,1.9vw,30px);font-weight:800;line-height:1.35;letter-spacing:-.04em;word-break:keep-all}
+.gd-desc{margin:clamp(20px,2.4vw,32px) 0 0;color:#555;font-size:clamp(15px,1.1vw,17px);line-height:1.7;letter-spacing:-.02em;word-break:keep-all}
+/* 설명 속 중요한 부분: 진하고 굵게 */
+.gd-desc strong{color:#111;font-weight:700}
+/* 설명이 여러 문단이면 문단 사이는 조금만 띄움 */
+.gd-desc+.gd-desc{margin-top:10px}
+/* 설명 아래 참고 문구 (※): 작게, 연한 포인트색 바탕 */
+.gd-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#f1f7f9;color:#4a5560;font-size:13.5px;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+/* 단계: 작은 네모 + 굵은 항목명, 아래 연한 설명 */
+.gd-points{margin:clamp(24px,2.8vw,36px) 0 0}
+.gd-points div+div{margin-top:16px}
+.gd-points dt{position:relative;padding-left:14px;color:#222;font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.gd-points dt::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--accent,#108aad)}
+.gd-points dd{margin:4px 0 0 14px;color:#6b7280;font-size:14.5px;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+/* 영상 상자: 영상과 같은 16:9 비율이라 잘리는 곳 없이 꽉 채움 */
+.gd-media{position:relative;overflow:hidden;aspect-ratio:16/9;border:1px solid #b9c4cf;box-shadow:0 24px 60px rgba(12,42,51,.12);border-radius:24px;background:linear-gradient(150deg,#eef3f6 0%,#dfe9ee 100%)}
+.gd-media video,.gd-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gd-media-empty{position:absolute;inset:0;display:grid;place-items:center;color:#9aa8ae;font-size:14px;font-weight:600;letter-spacing:.02em}
+/* 좌우 반대 단락: 왼쪽 영상 · 오른쪽 글 (휴대폰 · 태블릿에서는 다른 단락처럼 글 → 영상 순서) */
+.gd-row.is-reverse{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.gd-row.is-reverse .gd-media{order:-1}
+/* 단락 사이 구분: 연한 선 */
+.gd-row+.gd-row{border-top:1px solid #eef0f3}
+/* ── 가운데 정렬 배치 (영상을 크게): 제목 → 설명(가운데) → 큰 영상 → 단계 카드 순서로 위에서 아래로.
+   .gd-text 를 display:contents 로 풀어 영상을 설명과 단계 사이에 끼움 (마크업은 그대로) */
+.gd-row,.gd-row.is-reverse{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.gd-row .gd-text{display:contents}
+.gd-row .gd-title{order:1}
+.gd-row .gd-desc{order:2;max-width:880px}
+.gd-row .gd-note{order:3;max-width:760px}
+.gd-row .gd-media,.gd-row.is-reverse .gd-media{order:4;width:min(100%,1080px);margin-top:clamp(32px,3.6vw,52px)}
+.gd-row .gd-points{order:5;width:min(100%,1080px)}
+/* 단계: 번호(STEP 01…) 달린 카드가 영상 아래 가로로 */
+.gd-points{counter-reset:gd-step;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:clamp(24px,2.6vw,36px);text-align:left}
+.gd-points div+div{margin-top:0}
+.gd-points div{counter-increment:gd-step;padding:16px 18px;border:1px solid #e3e8ee;border-radius:14px;background:#fff}
+.gd-points div::before{content:"STEP " counter(gd-step,decimal-leading-zero);display:block;margin-bottom:6px;color:var(--accent,#108aad);font-size:11.5px;font-weight:800;letter-spacing:.08em}
+.gd-points dt{padding-left:0}
+.gd-points dt::before{display:none}
+.gd-points dd{margin-left:0}
+@media(max-width:767px){.gd-row,.gd-row.is-reverse{text-align:left;align-items:stretch}.gd-points{grid-template-columns:1fr}}
+@media(max-width:767px){.gd-row{padding:48px 0}.gd-media{border-radius:18px}}
+
+/* 흐림 → 또렷하게 나타나기 (assets/js/pages/guide.js 가 실행돼 html.blur-in-ready 를 붙였을 때만 숨김 → 스크립트가 없어도 내용은 보임)
+   숨길 때는 바로(전환 없이) 숨기고, 나타날 때만 --d(단락 안 순서) 만큼 기다렸다가 부드럽게 나타남.
+   ※ 전환을 기본 상태에 두면 처음 숨길 때도 --d 만큼 보였다가 사라지는 깜빡임이 생깁니다. */
+html.blur-in-ready [data-blur-reveal] .br-char{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.25em)}
+html.blur-in-ready [data-blur-reveal].is-revealed .br-char{opacity:1;filter:blur(0);transform:none;transition:opacity .7s ease,filter .9s ease,transform .9s cubic-bezier(.16,.84,.3,1);transition-delay:calc(var(--d,0s) + var(--i) * 40ms)}
+html.blur-in-ready [data-blur-reveal-line]{opacity:0;filter:blur(10px);transform:translateY(16px)}
+html.blur-in-ready [data-blur-reveal-line].is-revealed{opacity:1;filter:blur(0);transform:none;transition:opacity .9s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.16,.84,.3,1);transition-delay:var(--d,0s)}
+html.blur-in-ready [data-blur-in]{opacity:0;filter:blur(14px);transform:translateY(20px)}
+html.blur-in-ready [data-blur-in].is-in{opacity:1;filter:none;transform:none;transition:opacity .9s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.16,.84,.3,1);transition-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){
+  html.blur-in-ready [data-blur-reveal] .br-char,html.blur-in-ready [data-blur-reveal-line],html.blur-in-ready [data-blur-in]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+}
+
+/* ── 가이드 탭 (ALL · 회원가입하기 · 배지 받기 · 배지 공개 · 배지 지갑 관리)
+   헤더 아래에 붙어 따라 내려옴. 선택한 탭은 그라데이션, 나머지는 라인 버튼.
+   PC · 태블릿은 탭 버튼(넘치면 줄바꿈 — 스크롤 상자로 만들면 그림자 · 테두리가 잘림), 휴대폰은 드롭다운 */
+.gd-tabbar{position:sticky;top:var(--header-h,72px);z-index:5;padding:16px 0 20px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #eef0f3}
+.gd-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gd-tab{flex:none;min-height:42px;padding:0 20px;border:1px solid #d5dce3;border-radius:999px;background:#fff;color:#333;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s,background .2s,box-shadow .2s}
+.gd-tab:hover{border-color:#9fb0bf;color:#111}
+.gd-tab.is-active{border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff;box-shadow:0 6px 16px rgba(38,140,220,.22)}
+.gd-tab:focus-visible{outline:2px solid #4a7cf0;outline-offset:2px}
+.gd-select-wrap{display:none}
+/* 선택하지 않은 가이드는 숨김. 탭 바로 아래 첫 단락은 위 구분선 없이 */
+.gd-row[hidden]{display:none}
+/* 탭을 바꿀 때 브라우저가 스크롤 위치를 멋대로 옮기지 않게 */
+#main{overflow-anchor:none}
+.gd-row.is-first{border-top:0}
+@media(max-width:767px){
+  .gd-tabbar{padding:10px 0}
+  .gd-tabs{display:none}
+  .gd-select-wrap{display:block;position:relative}
+  /* 드롭다운 버튼: 라인 알약 + 번호 + 이름 + 오른쪽 화살표(열리면 뒤집힘) */
+  .gd-select{display:flex;align-items:center;gap:10px;width:100%;height:50px;padding:0 50px 0 18px;border:1px solid #d5dce3;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .gd-select[aria-expanded=true]{border-color:#9fb0bf;box-shadow:0 0 0 4px rgba(16,138,173,.1)}
+  .gd-select:focus-visible{outline:2px solid #4a7cf0;outline-offset:2px}
+  .gd-select-no{display:grid;place-items:center;flex:none;min-width:34px;height:24px;padding:0 7px;border-radius:999px;background:var(--grad);background-origin:border-box;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .gd-select-wrap::after{content:"";position:absolute;right:24px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #111;border-bottom:2px solid #111;transform:rotate(45deg);transition:transform .25s,margin .25s;pointer-events:none}
+  .gd-select-wrap.is-open::after{margin-top:-2px;transform:rotate(-135deg)}
+  /* 펼친 목록: 흰 카드 + 그림자, 고른 항목은 연한 바탕 + 포인트색 + 체크 */
+  .gd-select-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:6;margin:0;padding:8px;border:1px solid #e6ebf0;border-radius:22px;background:#fff;box-shadow:0 24px 50px rgba(12,42,51,.16);list-style:none;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1)}
+  .gd-select-wrap.is-open .gd-select-list{opacity:1;transform:none}
+  .gd-select-list li{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 44px 0 14px;border-radius:14px;color:#333;font-size:15.5px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background .15s,color .15s}
+  .gd-select-list li+li{margin-top:2px}
+  .gd-select-list li:hover,.gd-select-list li.is-focus{background:#f4f7f9}
+  .gd-opt-no{display:grid;place-items:center;flex:none;min-width:34px;height:24px;padding:0 7px;border:1px solid #d5dce3;border-radius:999px;background:#fff;color:#5b6570;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .gd-select-list li[aria-selected=true]{background:#eef7fa;color:var(--accent,#108aad);font-weight:800}
+  .gd-select-list li[aria-selected=true] .gd-opt-no{border-color:transparent;background:var(--grad);background-origin:border-box;color:#fff}
+  .gd-select-list li[aria-selected=true]::after{content:"";position:absolute;right:20px;top:50%;width:6px;height:12px;margin-top:-8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+}
+}
+
+/* ── 영상 크게 보기
+   처음 화면에 보이면 "누르면 크게 보기" 안내가 잠깐 뜬 뒤 재생 시작. 오른쪽 아래 확대 아이콘은 계속 보임.
+   누르면 어두운 화면 위에 큰 영상(재생 버튼 · 전체 화면 가능)이 뜸. 동작은 pages/guide.js */
+.gd-media{cursor:zoom-in}
+.gd-zoom{position:absolute;inset:0;z-index:1;display:grid;place-items:center;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;cursor:zoom-in;transition:background .4s}
+.gd-media.is-hint .gd-zoom{background:rgba(10,20,30,.28)}
+.gd-zoom-hint{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:rgba(17,24,39,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.gd-media.is-hint .gd-zoom-hint{opacity:1;transform:none}
+.gd-zoom-icon{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;box-shadow:0 8px 20px rgba(12,42,51,.18);transition:transform .25s}
+.gd-zoom:hover .gd-zoom-icon{transform:scale(1.08)}
+.gd-zoom:focus-visible{outline:3px solid #4a7cf0;outline-offset:-3px;border-radius:24px}
+@media(max-width:767px){.gd-zoom-hint{gap:8px;padding:10px 16px;font-size:13.5px}.gd-zoom-icon{right:10px;bottom:10px;width:36px;height:36px}.gd-zoom-icon svg{width:16px;height:16px}}
+/* 큰 영상 창 (공통 팝업 dialog.popup 을 어둡고 넓게) */
+.popup.gd-viewer{width:min(1280px,calc(100% - 48px));max-height:none;overflow:visible;border-radius:0;background:transparent;box-shadow:none}
+.popup.gd-viewer::backdrop{background:rgba(3,8,14,.86)}
+.gd-viewer video{display:block;width:100%;max-height:calc(100dvh - 120px);aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gd-viewer-close{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background .2s}
+.gd-viewer-close:hover{background:rgba(255,255,255,.26)}
+.gd-viewer-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gd-viewer-title{position:absolute;left:4px;bottom:calc(100% + 20px);margin:0;color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em}
+@media(max-width:767px){.popup.gd-viewer{width:calc(100% - 16px)}.gd-viewer video{border-radius:12px}.gd-viewer-title{font-size:15px}}

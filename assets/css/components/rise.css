@@ -1,0 +1,17 @@
+/* 공통 "촥 올라오는" 효과 (assets/js/layout.js 가 대상 요소에 .rise 와 순서 --rise-i 를 붙입니다)
+   - 일반 페이지: 화면에 보이면 .is-in 이 붙으며 아래에서 떠오름 (한 번)
+   - HOME(fullPage): 그 화면(.section)이 현재 화면(.active)이 될 때마다 다시 떠오름 */
+.rise{opacity:0;transform:translateY(40px)}
+.rise.is-in,
+html.fp-enabled body:not(.fp-responsive) .section.active .rise,
+html.fp-enabled body:not(.fp-responsive) .section.is-peek .rise{opacity:1;transform:none;transition:opacity .9s ease calc(var(--rise-d,.15s) + var(--rise-i,0) * .09s),transform 1.1s cubic-bezier(.16,.84,.3,1) calc(var(--rise-d,.15s) + var(--rise-i,0) * .09s)}
+html.fp-enabled body:not(.fp-responsive) .section:not(.active):not(.is-peek) .rise{opacity:0;transform:translateY(40px);transition:none}
+/* fullPage 반응형(일반 스크롤) 모드는 .is-in 으로 동작 */
+html.fp-enabled body.fp-responsive .rise:not(.is-in){opacity:0;transform:translateY(40px)}
+
+/* 탭을 바꾸거나 목록을 펼칠 때 쓰는 같은 느낌의 애니메이션 */
+@keyframes rise-in{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .rise,.rise.is-in,html.fp-enabled body .section .rise{opacity:1!important;transform:none!important;transition:none!important}
+}

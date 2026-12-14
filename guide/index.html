@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<script>(function(r){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('pt-intro');setTimeout(function(){r.classList.remove('pt-intro')},3000)})(document.documentElement)</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
+<meta name="description" content="블록체인 기반 디지털 자격증명 플랫폼 K-OpenBadge. 배지 발급, 검증과 공유, 이용가이드를 살펴보세요.">
+<title>이용가이드 | K-OpenBadge</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components/button.css">
+<link rel="stylesheet" href="../assets/css/components/popup.css">
+<link rel="stylesheet" href="../assets/css/components/toast.css">
+<link rel="stylesheet" href="../assets/css/components/rise.css">
+<link rel="stylesheet" href="../assets/css/pages/guide.css">
+<link rel="stylesheet" href="../assets/css/subpage.css"><script src="../assets/js/common.js" defer></script><script src="../assets/js/layout.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<!-- component:header -->
+<header class="site-header">
+  <div class="bar wrap">
+    <a class="logo" href="../index.html" aria-label="K-OpenBadge 홈"><img class="logo-light" src="../assets/images/brand_w.svg" alt="K-OpenBadge" width="160" height="25"><img class="logo-dark" src="../assets/images/brand.webp" alt="" width="160" height="27" aria-hidden="true"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="메뉴 열기"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
+    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../about/index.html">서비스소개</a><a href="../guide/index.html" aria-current="page">이용가이드</a><a href="../notices/index.html">공지사항</a><a href="../faq/index.html">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn-accent" href="../contact/index.html">문의하기</a>
+      <a class="header-login" href="../login/index.html">로그인</a>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /component:header -->
+<section class="page-head" data-theme="light">
+  <div class="page-title">
+    <p class="eyebrow">이용가이드</p><h1>이용가이드</h1>
+    <p class="lead">앱 설치부터 디지털배지 수령과 공유까지, <br class="lead-br">K-OpenBadge의 모든 이용 과정을 한눈에 확인하세요.</p><a class="page-action" href="../assets/pdf/K-OpenBadge_Portal_manual.pdf" download="K-OpenBadge Portal_메뉴얼.pdf">매뉴얼 다운로드<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+</section>
+<main id="main">
+  <nav class="gd-tabbar" aria-label="이용가이드 구분">
+    <div class="wrap gd-tabs">
+      <button type="button" class="gd-tab is-active" data-tab="all" aria-pressed="true">ALL</button>
+      <button type="button" class="gd-tab" data-tab="gd-signup" aria-pressed="false">회원가입하기</button>
+      <button type="button" class="gd-tab" data-tab="gd-issue" aria-pressed="false">배지 받기</button>
+      <button type="button" class="gd-tab" data-tab="gd-verify" aria-pressed="false">배지 공개</button>
+      <button type="button" class="gd-tab" data-tab="gd-wallet" aria-pressed="false">배지 지갑 관리</button>
+    </div>
+    <div class="wrap gd-select-wrap">
+      <button type="button" class="gd-select" id="gd-select" aria-haspopup="listbox" aria-expanded="false" aria-controls="gd-select-list"><span class="gd-select-no">ALL</span><span class="gd-select-label">전체 보기</span></button>
+      <ul class="gd-select-list" id="gd-select-list" role="listbox" aria-label="보고 싶은 가이드" tabindex="-1" hidden>
+        <li role="option" data-value="all" aria-selected="true"><span class="gd-opt-no">ALL</span>전체 보기</li>
+        <li role="option" data-value="gd-signup" aria-selected="false"><span class="gd-opt-no">01</span>회원가입하기</li>
+        <li role="option" data-value="gd-issue" aria-selected="false"><span class="gd-opt-no">02</span>배지 받기</li>
+        <li role="option" data-value="gd-verify" aria-selected="false"><span class="gd-opt-no">03</span>배지 공개</li>
+        <li role="option" data-value="gd-wallet" aria-selected="false"><span class="gd-opt-no">04</span>배지 지갑 관리</li>
+      </ul>
+    </div>
+  </nav>
+  <section class="wrap gd-row" aria-labelledby="gd-signup">
+    <div class="gd-text">
+      <h2 class="gd-title" id="gd-signup" data-blur-reveal>회원가입하기</h2>
+      <p class="gd-desc" data-blur-reveal-line>앱스토어에서 <strong>K-OpenBadge 앱을 검색하여 다운로드 및 설치</strong>합니다.</p>
+      <p class="gd-desc" data-blur-reveal-line>앱을 실행한 후 <strong>통신사 본인인증</strong>을 완료하면 <strong>DID(분산신원증명)가 자동으로 발급</strong>되고 <strong>디지털 지갑이 생성</strong>됩니다.</p>
+      <p class="gd-desc" data-blur-reveal-line>이후 PIN, 패턴, 생체인증 등 <strong>FIDO 기반 인증 수단을 등록</strong>하고, <strong>이용 중인 기관을 등록</strong>하면 회원가입이 완료됩니다.</p>
+      <dl class="gd-points" data-blur-reveal-line>
+        <div><dt>앱 설치</dt><dd>앱스토어에서 K-OpenBadge 검색 후 다운로드 · 설치</dd></div>
+        <div><dt>본인인증 · 지갑 생성</dt><dd>통신사 본인인증 후 DID 자동 발급, 지갑 생성</dd></div>
+        <div><dt>인증 수단 · 기관 등록</dt><dd>PIN, 패턴, 생체 등 FIDO 인증 수단 등록 후 이용 기관 등록</dd></div>
+      </dl>
+    </div>
+    <div class="gd-media" data-blur-in>
+      <video class="gd-video" muted loop playsinline preload="metadata" poster="../assets/images/poster/guide_vedio01.webp" aria-label="회원가입하기 안내 영상"><source src="../assets/video/guide_vedio01.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+  <section class="wrap gd-row is-reverse" aria-labelledby="gd-issue">
+    <div class="gd-text">
+      <h2 class="gd-title" id="gd-issue" data-blur-reveal>배지 받기</h2>
+      <p class="gd-desc" data-blur-reveal-line>발급기관에서 디지털배지를 발급하면 수령인에게 <strong>이메일로 배지 발급 안내</strong>가 전달됩니다.</p>
+      <p class="gd-desc" data-blur-reveal-line>기존 회원은 안내에 따라 배지를 수령할 수 있으며, 비회원은 이메일에 안내된 <strong>회원가입 절차를 완료</strong>한 후 개인의 <strong>DID 기반 디지털 지갑에서 배지를 수령</strong>할 수 있습니다.</p>
+      <dl class="gd-points" data-blur-reveal-line>
+        <div><dt>발급 안내 메일</dt><dd>안내 메일이 도착하면 배지와 발행 정보를 확인</dd></div>
+        <div><dt>수여 절차 확인</dt><dd>수여 절차 안내 → 배지 발급 바로가기</dd></div>
+        <div><dt>로그인 · 회원가입</dt><dd>기존 회원은 로그인, 비회원은 가입 후 DID 지갑에서 수령</dd></div>
+        <div><dt>배지 지갑에 바로 수령</dt><dd>로그인하면 발급된 배지가 지갑에 바로 들어와 있음 → 수령 완료</dd></div>
+        <div><dt>수령 메일 추가</dt><dd>다른 메일로 받은 배지는 설정에서 메일 주소를 추가 · 인증</dd></div>
+      </dl>
+    </div>
+    <div class="gd-media" data-blur-in>
+      <video class="gd-video" muted loop playsinline preload="metadata" poster="../assets/images/poster/guide_vedio02.webp" aria-label="배지 받기 안내 영상"><source src="../assets/video/guide_vedio02.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+  <section class="wrap gd-row" aria-labelledby="gd-verify">
+    <div class="gd-text">
+      <h2 class="gd-title" id="gd-verify" data-blur-reveal>배지 공개</h2>
+      <p class="gd-desc" data-blur-reveal-line>오픈배지 앱에서 보유하고 있는 배지의 상세 페이지에서 자신의 SNS(LinkedIn, Facebook, X)에 <strong>자신의 배지를 공개</strong>할 수 있습니다.</p>
+      <p class="gd-desc" data-blur-reveal-line>공개된 배지는 누구나 클릭하여 K-OpenBadge 포털을 통해 <strong>블록체인 검증</strong>을 할 수 있습니다.</p>
+      <dl class="gd-points" data-blur-reveal-line>
+        <div><dt>배지 상세</dt><dd>배지 정보와 기능 버튼, SNS 공유</dd></div>
+        <div><dt>LinkedIn 공유</dt><dd>아이콘 클릭 → 배지 정보가 채워진 자격증/수료증 입력 창 → 저장</dd></div>
+        <div><dt>Facebook 공유</dt><dd>아이콘 클릭 → 공유 창(배지 미리보기) → Facebook에 게시 후 상세 페이지로 돌아옴</dd></div>
+        <div><dt>X 공유</dt><dd>아이콘 클릭 → 배지 주소가 자동 입력 → Post</dd></div>
+        <div><dt>지갑 URL 공유</dt><dd>URL 복사 → 카카오톡 · 이메일 · 블로그 · 웹페이지</dd></div>
+        <div><dt>공유받은 사람</dt><dd>받은 링크로 배지를 조회하고 검증</dd></div>
+        <div><dt>서식 출력</dt><dd>증명서 다운로드 → 인쇄</dd></div>
+      </dl>
+    </div>
+    <div class="gd-media" data-blur-in>
+      <video class="gd-video" muted loop playsinline preload="metadata" poster="../assets/images/poster/guide_vedio03.webp" aria-label="배지 공개 안내 영상"><source src="../assets/video/guide_vedio03.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+  <section class="wrap gd-row is-reverse" aria-labelledby="gd-wallet">
+    <div class="gd-text">
+      <h2 class="gd-title" id="gd-wallet" data-blur-reveal>배지 지갑 관리</h2>
+      <p class="gd-desc" data-blur-reveal-line>배지 지갑에서는 수령한 배지의 <strong>공개 여부를 설정</strong>하고, 화면 오른쪽 <strong>도움말</strong>에서 지갑 기능 안내를 확인할 수 있습니다.</p>
+      <p class="gd-desc" data-blur-reveal-line><strong>배지 가져오기</strong>를 이용하면 배지 <strong>이미지 파일</strong>이나 <strong>URL</strong>로 배지를 지갑에 추가할 수 있습니다.</p>
+      <p class="gd-note" data-blur-reveal-line>※ 이미지는 PNG, SVG 파일만 가능하며, 배지 가져오기는 설정에서 수령 배지 이메일 주소를 등록한 뒤 이용할 수 있습니다.</p>
+      <dl class="gd-points" data-blur-reveal-line>
+        <div><dt>배지 공개 여부</dt><dd>배지마다 공개 여부를 ON / OFF로 설정</dd></div>
+        <div><dt>지갑 도움말</dt><dd>화면 오른쪽 도움말에서 지갑 기능 안내 확인</dd></div>
+        <div><dt>배지 가져오기 · 이미지</dt><dd>배지 가져오기 → 이미지 파일 탭 → 배지 파일을 끌어다 놓기 → 추가 → 가져오기 완료</dd></div>
+        <div><dt>배지 가져오기 · URL</dt><dd>배지 가져오기 → URL 탭 → 배지 URL 입력 → 추가 → 가져오기 완료</dd></div>
+        <div><dt>이미지 다운로드</dt><dd>배지 이미지 다운로드</dd></div>
+        <div><dt>신청 · 폴더 정리</dt><dd>신청 배지 메뉴 확인, 배지를 겹쳐 폴더(e-포트폴리오)로 정리</dd></div>
+      </dl>
+    </div>
+    <div class="gd-media" data-blur-in>
+      <video class="gd-video" muted loop playsinline preload="metadata" poster="../assets/images/poster/guide_vedio04.webp" aria-label="배지 지갑 관리 안내 영상"><source src="../assets/video/guide_vedio04.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+</main>
+<script src="../assets/js/pages/guide.js" defer></script>
+<!-- component:footer -->
+<footer class="footer" data-theme="light">
+  <div class="wrap footer-grid">
+    <div class="footer-info">
+      <div class="footer-logos">
+        <a class="logo" href="../index.html" aria-label="K-OpenBadge 홈"><img src="../assets/images/brand.webp" alt="K-OpenBadge" width="132" height="22"></a>
+        <img class="footer-company" src="../assets/images/company_logo.png" alt="㈜소프트제국" width="118" height="36" loading="lazy" decoding="async">
+      </div>
+      <address class="footer-meta">
+        <p><span>㈜소프트제국</span><span><em>사업자등록번호</em>620-88-00836</span><span><em>대표자</em>최명수</span><span><em>e-mail</em><a href="mailto:K-OpenBadge@swempire.co.kr">K-OpenBadge@swempire.co.kr</a></span></p>
+        <p><span>경기도 고양시 덕양구 서정로9 소프트제국 빌딩</span><span><em>대표번호</em><a href="tel:+82319720409">031-972-0409</a></span><span><em>FAX</em>070-8230-0409</span></p>
+      </address>
+      <nav class="footer-policy" aria-label="약관 및 정책"><a href="../terms/index.html">이용약관</a><a class="is-strong" href="../privacy/index.html">개인정보처리방침</a></nav>
+      <p class="footer-copy">COPYRIGHTS &copy; SWEMPIRE Co.,Ltd. All rights reserved.</p>
+    </div>
+    <span class="footer-gs-wrap"><img class="footer-gs" src="../assets/images/GS_logo.svg" alt="GS 인증 1등급 (Good Software)" width="104" height="69" loading="lazy" decoding="async"></span>
+  </div>
+</footer>
+<!-- /component:footer -->
+<!-- component:top-button -->
+<button class="top-btn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<!-- /component:top-button -->
+</body>
+</html>

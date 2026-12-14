@@ -1,0 +1,40 @@
+/* 오른쪽 섹션 이동 메뉴 (views/home/index.jsp, assets/js/pages/home.js) */
+/* 폭을 고정합니다: 글자 길이(NEWS&FAQ 등)에 따라 폭이 달라지면 선과 점이 옆으로 밀립니다. 긴 이름은 가운데 기준 양쪽으로 넘쳐 보입니다 */
+.section-nav{--sn-text:#ffffffb3;--sn-active:#fff;--sn-line:#ffffff59;position:fixed;z-index:30;right:clamp(28px,2.6vw,44px);width:44px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:26px;transition:color .3s}
+.section-nav.is-light{--sn-text:#0c2a3399;--sn-active:#0c2a33;--sn-line:#0c2a3333}
+.section-nav[hidden]{display:none}
+
+/* 위쪽 세로선: 스크롤한 만큼 강조색으로 차오릅니다 */
+.section-nav-line{position:relative;width:1px;height:clamp(120px,22vh,240px);background:var(--sn-line);overflow:hidden;transition:background .3s}
+.section-nav-line span{position:absolute;inset:0;background:var(--accent,#108aad);transform:scaleY(0);transform-origin:top center}
+
+.section-nav ol{display:flex;flex-direction:column;align-items:center;gap:30px;margin:0;padding:0;list-style:none}
+.section-nav a{display:flex;flex-direction:column;align-items:center;gap:8px;width:44px;padding:4px 0;line-height:18px;white-space:nowrap;color:var(--sn-text);font-size:13px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;transition:color .3s}
+.section-nav a:hover{color:var(--sn-active)}
+.section-nav .dot{width:5px;height:5px;background:currentColor;transition:transform .3s,background .3s}
+.section-nav .name{display:none}
+.section-nav a.is-active{color:var(--sn-active);font-size:14px;font-weight:700}
+.section-nav a.is-active .dot{transform:scale(1.3);background:var(--accent,#108aad)}
+.section-nav a.is-active .num{display:none}
+.section-nav a.is-active .name{display:block}
+.section-nav a:focus-visible{outline:2px solid var(--accent,#108aad);outline-offset:4px}
+
+/* fullPage 가 꺼진 환경(스크립트 오류 등)에서는 숨김 */
+html:not(.fp-enabled) .section-nav{display:none}
+
+/* fullPage.js (HOME) 섹션 레이아웃 */
+.fp-page{display:flex;flex-direction:column;justify-content:center;padding-top:var(--header-h,72px);background:var(--paper)}
+.fp-page>.quick,.fp-page>.home-notices{padding-block:0}
+.fp-page>.support{margin-block:0}
+.fp-footer{background:var(--paper)}
+/* fullPage 가 켜진 넓은 화면에서는 본문 폭을 줄여 오른쪽 메뉴와 겹치지 않게 합니다 */
+html.fp-enabled .section-nav{display:flex}
+html.fp-enabled body:not(.fp-responsive) .fp-page>.wrap{width:min(1216px,calc(100% - 220px))}
+/* 반응형(일반 스크롤) 모드에서는 원래 간격으로 되돌리고 오른쪽 메뉴를 숨깁니다 */
+body.fp-responsive .fp-page{padding-top:0}
+body.fp-responsive .fp-page>.quick{padding-block:96px}
+body.fp-responsive .fp-page>.home-notices{padding-block:0 96px}
+body.fp-responsive .fp-page>.support{margin-bottom:76px}
+body.fp-responsive .section-nav{display:none!important}
+/* fullPage 가 섹션 높이(화면 높이)를 직접 정하므로 첫 화면의 최소 높이(100vh)를 풀어 줍니다. (브라우저에 따라 100vh 가 실제 화면보다 커서 다음 섹션이 밀리는 문제 방지) */
+html.fp-enabled body:not(.fp-responsive) .section.hero{min-height:0}
